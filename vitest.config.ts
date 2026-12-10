@@ -16,6 +16,10 @@ export default defineConfig({
         url: 'http://localhost',
       },
     },
+    // Let jsdom provide browser storage when Node exposes its own implementation.
+    execArgv: process.allowedNodeEnvironmentFlags.has('--no-experimental-webstorage')
+      ? ['--no-experimental-webstorage']
+      : [],
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
   },
 });

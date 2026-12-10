@@ -9,10 +9,15 @@ export const NPM_MAINTAINER = 'smakss';
 export const TOOL_PLAYGROUND_PAGE_SIZE = 250;
 
 /**
+ * Package whose registry description is replaced by a complete localized summary.
+ */
+export const REACT_SCROLL_DIRECTION_PACKAGE = '@smakss/react-scroll-direction';
+
+/**
  * Known package-to-sandbox URL mappings for tools playground previews.
  */
 export const TOOL_PLAYGROUND_SANDBOXES: Record<string, string> = {
-  '@smakss/react-scroll-direction':
+  [REACT_SCROLL_DIRECTION_PACKAGE]:
     'https://codesandbox.io/embed/tclwvp?view=preview&hidenavigation=1',
   '@smakss/random-string': 'https://codesandbox.io/embed/xlf6d2?view=preview&hidenavigation=1',
   '@smakss/uuid': 'https://codesandbox.io/embed/x5cqpb?view=preview&hidenavigation=1',

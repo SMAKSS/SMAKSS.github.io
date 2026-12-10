@@ -1,5 +1,6 @@
 import type {
   ArrowIconPropsType,
+  ChevronIconPropsType,
   MobileMenuIconPropsType,
   SocialIconPropsType,
   ThemeToggleIconPropsType,
@@ -133,6 +134,21 @@ export const ArrowIcon = ({ direction, className = 'size-4' }: ArrowIconPropsTyp
   <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
     <path
       d={arrowPaths[direction]}
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.75"
+    />
+  </svg>
+);
+
+/**
+ * Indicates whether a disclosure expands above or below its control.
+ */
+export const ChevronIcon = ({ direction = 'down', className = 'size-4' }: ChevronIconPropsType) => (
+  <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
+    <path
+      d={direction === 'up' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"

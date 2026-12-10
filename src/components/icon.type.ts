@@ -43,3 +43,11 @@ export type ArrowIconPropsType = {
   direction: 'left' | 'right' | 'up' | 'up-right' | 'down';
   className?: string;
 };
+
+/**
+ * Direction and styling for a disclosure chevron.
+ */
+export type ChevronIconPropsType = {
+  direction?: 'up' | 'down';
+  className?: string;
+};

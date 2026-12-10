@@ -30,13 +30,17 @@ These rules apply to all coding agents working in this repository.
 - Prefer reusable primitives (`Box`, `Text`, `Button`, `Input`, `Select`, shared card wrappers) over raw repeated HTML/style blocks.
 - Keep files single-purpose; extract constants/hooks/utils when logic becomes mixed.
 
-## File Naming Conventions
+## Companion Files
+
+Keep companion files beside the code they support. Update the relevant types, constants, tests, and documentation when a change affects what they describe.
 
 - `*.type.ts`: input/output/domain types (including function input types)
 - `*.constants.ts`: immutable constants, configuration maps, tokens
-- `*.utils.ts`: pure utility functions
+- `*.utils.ts`: small utility functions, preferably pure, and dedicated browser-storage helpers
 - `*.hook.ts`: custom hooks
 - `*.service.ts`: API/service orchestration
+- `*.server.ts`: server-only code kept with its feature
+- `*.test.ts` and `*.test.tsx`: tests for the paired module or component
 - `*.module.css`: CSS Modules (if CSS Modules path is selected)
 
 ## Type Rules
@@ -60,7 +64,7 @@ These rules apply to all coding agents working in this repository.
 ## Project Hygiene
 
 - Keep lint/typecheck/build green before merging.
-- Keep ROADMAP progress updated by crossing out completed items.
+- If the repository has a roadmap, cross out items as they are completed.
 - Keep user-facing strings ready for localization from the beginning.
 - Add or update tests for non-trivial behavior changes.
 - Maintain test scripts with coverage reporting and keep critical logic covered.

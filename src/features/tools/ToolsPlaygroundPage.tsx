@@ -1,6 +1,9 @@
 import { Box } from '@components/Box';
+import { Button } from '@components/Button';
+import { ArrowIcon } from '@components/Icon';
 import { PlaygroundPageShell } from '@components/PlaygroundPageShell';
 import { Text } from '@components/Text';
+import { REACT_SCROLL_DIRECTION_PACKAGE } from '@features/tools/tools-playground.constants';
 import type { ToolsPlaygroundPagePropsType } from '@features/tools/tools-playground.type';
 import { useAppTranslation } from '@i18n/use-app-translation.hook';
 import { useMemo } from 'react';
@@ -15,6 +18,7 @@ export const ToolsPlaygroundPage = ({ itemsPromise }: ToolsPlaygroundPagePropsTy
       dateStyle: 'medium',
     });
   }, [currentLocale]);
+  const downloadFormatter = useMemo(() => new Intl.NumberFormat(currentLocale), [currentLocale]);
   const tabItems = useMemo(
     () =>
       itemsPromise.then((items) =>
@@ -42,24 +46,47 @@ export const ToolsPlaygroundPage = ({ itemsPromise }: ToolsPlaygroundPagePropsTy
           <>
             <Box className="space-y-2 border-b border-(--card-border) pb-4">
               <Text as="p" className="text-sm text-(--muted-foreground)">
-                {item.description}
+                {item.name === REACT_SCROLL_DIRECTION_PACKAGE
+                  ? t('playground.scrollDirectionDescription')
+                  : item.description}
               </Text>
-              <Box className="flex flex-wrap items-center gap-2 text-xs text-(--muted-foreground)">
-                {item.version === null ? null : (
-                  <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
-                    {t('playground.version')}: {item.version}
-                  </Box>
-                )}
-                {item.publishedAt === null ? null : (
-                  <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
-                    {t('playground.published')}: {dateFormatter.format(new Date(item.publishedAt))}
-                  </Box>
-                )}
-                {item.license === null ? null : (
-                  <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
-                    {t('playground.license')}: {item.license}
-                  </Box>
-                )}
+              <Box className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                <Box className="flex flex-wrap items-center gap-2 text-xs text-(--muted-foreground)">
+                  {item.version === null ? null : (
+                    <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
+                      {t('playground.version')}: {item.version}
+                    </Box>
+                  )}
+                  {item.publishedAt === null ? null : (
+                    <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
+                      {t('playground.published')}:{' '}
+                      {dateFormatter.format(new Date(item.publishedAt))}
+                    </Box>
+                  )}
+                  {item.license === null ? null : (
+                    <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
+                      {t('playground.license')}: {item.license}
+                    </Box>
+                  )}
+                  {item.weeklyDownloads === null ? null : (
+                    <Box as="span" className="rounded-full bg-(--picker-bg) px-2.5 py-1">
+                      {t('playground.weeklyDownloads', {
+                        countLabel: downloadFormatter.format(item.weeklyDownloads),
+                      })}
+                    </Box>
+                  )}
+                </Box>
+                <Button
+                  className="shrink-0 sm:ms-auto"
+                  href={item.npmUrl}
+                  rel="noopener noreferrer"
+                  size="sm"
+                  target="_blank"
+                  variant="outline"
+                >
+                  {t('playground.openNpm')}
+                  <ArrowIcon direction="up-right" />
+                </Button>
               </Box>
             </Box>
 

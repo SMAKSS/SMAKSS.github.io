@@ -2,7 +2,7 @@ import type { loader as rootLoader } from '@/root';
 import { DEFAULT_LANGUAGE } from '@constants/language.constants';
 import { PROFILE_PAGE_SCHEMA } from '@constants/site-seo.constants';
 import { AboutPage } from '@features/about/AboutPage';
-import aboutRouteStylesheet from '@features/about/about.route.css?url';
+import '@features/about/about.route.css';
 import { i18n } from '@i18n/index';
 import { createRouteMeta } from '@utils/route-meta.utils';
 import type { MetaFunction } from 'react-router';
@@ -22,13 +22,6 @@ export const meta: MetaFunction<unknown, { root: typeof rootLoader }> = ({ match
     }),
     { 'script:ld+json': PROFILE_PAGE_SCHEMA },
   ];
-};
-
-/**
- * Registers route-scoped assets for the about page.
- */
-export const links = () => {
-  return [{ href: aboutRouteStylesheet, rel: 'stylesheet' }];
 };
 
 const AboutRoute = () => {

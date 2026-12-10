@@ -63,6 +63,7 @@ const normalizeToolsPayload = ({
     }
 
     seenPackages.add(packageName);
+    const weeklyDownloads = entry.downloads?.weekly;
 
     return [
       {
@@ -76,6 +77,12 @@ const normalizeToolsPayload = ({
         publishedAt: typeof entry.package.date === 'string' ? entry.package.date : null,
         sandboxUrl: getSandboxUrlForPackage({ packageName }),
         version: typeof entry.package.version === 'string' ? entry.package.version : null,
+        weeklyDownloads:
+          typeof weeklyDownloads === 'number' &&
+          Number.isSafeInteger(weeklyDownloads) &&
+          weeklyDownloads >= 0
+            ? weeklyDownloads
+            : null,
       },
     ];
   });
