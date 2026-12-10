@@ -3,11 +3,11 @@
   "seo": {
     "home": {
       "title": "Max Kazemi | Software Engineer | SMAKSS",
-      "description": "Max Kazemi, known online as SMAKSS, builds frontend platforms, web infrastructure, and developer tools. Explore his open-source work and technical writing."
+      "description": "Max Kazemi, known online as SMAKSS, builds products end to end across web interfaces, backend services, and integrations. Explore his work and technical writing."
     },
     "about": {
       "title": "About Max Kazemi | SMAKSS",
-      "description": "Meet Max Kazemi, the software engineer behind SMAKSS, and read about his work across backend services, frontend platforms, and developer tooling."
+      "description": "Meet Max Kazemi, the software engineer behind SMAKSS. Read about his end-to-end product work in fintech, Shopify SaaS, and developer tooling."
     }
   },
   "nav": {
@@ -45,8 +45,8 @@
   "hero": {
     "intro": "Hey, I'm",
     "name": "Max",
-    "subtitle": "Software Engineer building web platforms",
-    "highlights": ["Frontend platforms", "Web infrastructure", "Developer tooling"],
+    "subtitle": "Software engineer building products end to end",
+    "highlights": ["Product engineering", "Web infrastructure", "Developer tooling"],
     "primaryCta": "Explore playground",
     "secondaryCta": "Read about me",
     "routeSelector": {
@@ -127,7 +127,7 @@
     },
     "eyebrow": "SOFTWARE ENGINEER · BUILDER · CURIOUS HUMAN",
     "statement": "Good software goes deeper than the screen.",
-    "description": "I build frontend platforms and web infrastructure that help people and products work better together.",
+    "description": "I build web products from discovery through production, working across interfaces, backend services and integrations.",
     "expertiseLabel": "Areas of focus",
     "exploreTitle": "Explore",
     "exploreDescription": "Practical utilities and interactive experiments.",
@@ -364,15 +364,16 @@
   },
   "aboutContent": {
     "name": "Max Kazemi",
-    "headline": "Software Engineer building web platforms",
+    "headline": "Software engineer building products end to end",
     "intro": [
-      "I did not start with frontend.",
+      "I build products end to end, from figuring out what users need to shipping and operating the software they use. My work spans interfaces, backend services, data and integrations.",
       "I started by building backend services — APIs, business logic, integration layers. The invisible machinery that keeps applications running. Early on, I was focused on correctness, reliability, and making systems behave predictably under load.",
       "Over time, I became increasingly drawn to the other side of the boundary.",
       "I transitioned into building interfaces — not just because they were visible, but because they revealed a different set of challenges. Interactions behave differently across devices. Clients have different constraints. Performance budgets shift depending on context. The same system feels entirely different depending on how it is presented.",
       "The visible layer exposed complexity the backend never showed directly.",
       "That shift expanded how I think about software.",
-      "It was not just about making things work — it was about how they behave in the hands of real users."
+      "It was not just about making things work — it was about how they behave in the hands of real users.",
+      "I work primarily in JavaScript and TypeScript, and I’ve used Go, Python, Rust and SQL in product work. I get up to speed quickly in unfamiliar stacks. When a mobile release was blocked, I learned enough Go in a week to take on the backend changes and shipped them the following week."
     ],
     "sections": [
       {
@@ -398,6 +399,7 @@
         "title": "Building Real Products Changes You",
         "paragraphs": [
           "Alongside platform work, I co-founded and scaled Shopify applications used by thousands of merchants.",
+          "On a fintech support portal, I worked directly with support teams to clarify requirements, prototyped the workflows, built new backend services and migrated the portal for internal staff and partners within a month.",
           "Shipping a product forces clarity.",
           "Performance affects revenue.",
           "Edge cases affect trust.",
@@ -418,7 +420,7 @@
       {
         "title": "Frontend, at Scale",
         "paragraphs": [
-          "Today, my focus sits at the intersection of frontend systems and web infrastructure.",
+          "At scale, a product’s interface, services and infrastructure have to work together.",
           "I design frontend architectures that scale across teams.",
           "I shape integration layers that reduce friction for partners.",
           "I build abstractions that improve developer velocity.",

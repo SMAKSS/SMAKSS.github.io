@@ -7,7 +7,7 @@ export const ASK_MAX_SOURCES = [
     title: 'Max Kazemi · Professional profile',
     url: 'https://smakss.com/professional-profile.json',
     summary:
-      'Max Kazemi (SMAKSS) builds web platforms, SaaS and internal tools. His work includes React and TypeScript frontend architecture, accessibility, performance, reusable component systems and SDKs, Node.js APIs, and multi-tenant integrations. He built a configurable onboarding service that reduced fintech partner onboarding from about eight weeks to two, and React settings and support portals for 35 integrations. He co-founded a Shopify SaaS product and built a widget editor with live previews and undo/redo, and used Web Components and Shadow DOM to isolate storefront widgets. He led frontend modernisation and engineers, mentors developers, and contributes through npm, technical writing and Stack Overflow.',
+      'Max Kazemi (SMAKSS) delivers web products end to end, from discovery and prototyping to rollout and operation. His work spans React and TypeScript interfaces, accessibility, performance, Node.js APIs, SQL, integrations and SDKs. He has used Go, Python and Rust in product work. He learned Go in one week and shipped backend changes the next week to unblock a mobile release. He delivered a fintech support portal migration in one month, built React portals for 35 integrations, and reduced partner onboarding from about eight weeks to two. He co-founded a Shopify SaaS product, built a discount SDK for storefronts and admin previews with Liquid adapters and Web Components, and built a widget editor with live previews and undo/redo. He led frontend modernisation, mentors engineers, and contributes through npm, technical writing and Stack Overflow.',
   },
   {
     id: 'scroll-project',
