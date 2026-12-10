@@ -17,7 +17,7 @@ const NAV_ITEMS: AppHeaderNavItemType[] = [
   { key: 'home', to: ROUTE_PATHS.HOME, end: true },
   { key: 'about', to: ROUTE_PATHS.ABOUT },
   { key: 'playground', to: ROUTE_PATHS.PLAYGROUND },
-  { key: 'tools', to: ROUTE_PATHS.TOOLS, prefetch: 'intent' },
+  { key: 'tools', to: ROUTE_PATHS.TOOLS },
 ];
 
 /**
@@ -112,7 +112,7 @@ export const AppHeader = ({
                 className="group relative inline-flex shrink-0 items-center"
                 end={item.end}
                 key={item.key}
-                prefetch={item.prefetch}
+                prefetch="intent"
                 to={item.to}
               >
                 {({ isActive }) => (
@@ -223,7 +223,7 @@ export const AppHeader = ({
                 const label = t(`nav.${item.key}`);
 
                 return (
-                  <NavLink end={item.end} key={item.key} prefetch={item.prefetch} to={item.to}>
+                  <NavLink end={item.end} key={item.key} prefetch="intent" to={item.to}>
                     {({ isActive }) => (
                       <Box
                         className={cn(
