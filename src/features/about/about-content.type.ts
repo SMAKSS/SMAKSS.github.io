@@ -43,10 +43,6 @@ export type RenderParagraphContentInputType = {
    */
   emailLinkLabel: string;
   /**
-   * Localized label for Ko-fi link placeholders.
-   */
-  kofiLinkLabel: string;
-  /**
    * Raw paragraph text with optional placeholders.
    */
   value: string;

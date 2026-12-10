@@ -1,5 +1,22 @@
+import legacyRoutes from '@constants/legacy-routes.json';
 import { ErrorState } from '@features/errors/ErrorState';
 import { useAppTranslation } from '@i18n/use-app-translation.hook';
+import { data, redirect, type LoaderFunctionArgs } from 'react-router';
+
+const legacyDestinations = new Map(Object.entries(legacyRoutes));
+
+/**
+ * Redirects known Nuxt URLs and preserves the 404 status for other missing pages.
+ */
+export const loader = ({ request }: LoaderFunctionArgs) => {
+  const { pathname, search } = new URL(request.url);
+  const destination = legacyDestinations.get(pathname.replace(/\/+$/, ''));
+  if (destination !== undefined) {
+    return redirect(`${destination}${search}`, 301);
+  }
+
+  return data(null, { status: 404 });
+};
 
 /**
  * Builds SEO metadata for the not-found route.

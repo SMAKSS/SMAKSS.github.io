@@ -1,5 +1,15 @@
 {
   "brand": "SMAKSS",
+  "seo": {
+    "home": {
+      "title": "Max Kazemi | Software Engineer | SMAKSS",
+      "description": "Max Kazemi, known online as SMAKSS, builds frontend platforms, web infrastructure, and developer tools. Explore his open-source work and technical writing."
+    },
+    "about": {
+      "title": "About Max Kazemi | SMAKSS",
+      "description": "Meet Max Kazemi, the software engineer behind SMAKSS, and read about his work across backend services, frontend platforms, and developer tooling."
+    }
+  },
   "nav": {
     "label": "Primary navigation",
     "openMenu": "Menu",
@@ -26,8 +36,7 @@
     "hashnode": "Hashnode",
     "npm": "npm",
     "hackernoon": "HackerNoon",
-    "email": "Email",
-    "kofi": "Ko-fi"
+    "email": "Email"
   },
   "cookieBanner": {
     "message": "We use cookies to remember your language and theme preferences and improve your experience.",
@@ -399,13 +408,12 @@
       {
         "title": "Beyond Employment",
         "paragraphs": [
-          "Outside of my professional work, I contribute to the broader developer ecosystem through writing and open-source projects.",
+          "Outside of work, I publish technical writing and share open-source projects as SMAKSS.",
           "Over time, that sustained contribution led to recognition under the UK Global Talent route — something I value not as a title, but as an acknowledgment of consistent impact.",
           "I do not see engineering as confined to employment.",
           "It is a craft that improves through shared knowledge, discussion, and iteration. The systems we rely on are built collectively. Contributing back feels like part of the responsibility.",
           "If you are building something ambitious and believe strong foundations matter, I would be glad to connect.",
-          "You can reach out directly via {EMAIL_LINK}.",
-          "If you have found my open-source work or writing useful and would like to support it, you can also buy me a coffee or tea on {KOFI_LINK}. Small gestures like that are surprisingly meaningful — they signal that the work resonates and encourage me to keep building and sharing."
+          "You can reach out directly via {EMAIL_LINK}."
         ]
       }
     ]

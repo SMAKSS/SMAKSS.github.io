@@ -32,10 +32,6 @@ jobs:
         env:
           REDIRECT_TARGET_URL: ${{ vars.REDIRECT_TARGET_URL }}
         run: |
-          mkdir -p pages-artifact
-          cp pages-redirect/index.html pages-artifact/index.html
-          cp pages-redirect/404.html pages-artifact/404.html
-
           python3 - <<'PY'
           import html
           import json
@@ -55,22 +51,29 @@ jobs:
           ):
               raise SystemExit("REDIRECT_TARGET_URL must be a valid HTTPS URL without credentials or control characters.")
 
-          replacements = {
-              "__REDIRECT_TARGET_ATTR__": html.escape(target, quote=True),
-              "__REDIRECT_TARGET_JS__": json.dumps(target)
-              .replace("<", "\\u003c")
-              .replace(">", "\\u003e")
-              .replace("&", "\\u0026"),
-          }
-
-          for filename in ("index.html", "404.html"):
-              page_path = Path("pages-artifact") / filename
-              page = page_path.read_text(encoding="utf-8")
+          def write_redirect(template, page_path, destination):
+              replacements = {
+                  "__REDIRECT_TARGET_ATTR__": html.escape(destination, quote=True),
+                  "__REDIRECT_TARGET_JS__": json.dumps(destination)
+                  .replace("<", "\\u003c")
+                  .replace(">", "\\u003e")
+                  .replace("&", "\\u0026"),
+              }
+              page = (Path("pages-redirect") / template).read_text(encoding="utf-8")
               for placeholder, value in replacements.items():
                   page = page.replace(placeholder, value)
               if "__REDIRECT_TARGET_" in page:
-                  raise SystemExit(f"Unexpanded redirect target placeholder in {filename}.")
+                  raise SystemExit(f"Unexpanded redirect target placeholder in {template}.")
+              page_path.parent.mkdir(parents=True, exist_ok=True)
               page_path.write_text(page, encoding="utf-8")
+
+          routes = json.loads(Path("src/constants/legacy-routes.json").read_text(encoding="utf-8"))
+          artifact = Path("pages-artifact")
+          base = target.rstrip("/")
+          for source, destination in {"/": "/", **routes}.items():
+              write_redirect("index.html", artifact / source.strip("/") / "index.html", base + destination)
+
+          write_redirect("404.html", artifact / "404.html", base)
           PY
 
       - name: Upload Pages artifact

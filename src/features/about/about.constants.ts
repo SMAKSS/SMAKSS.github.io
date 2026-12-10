@@ -14,24 +14,14 @@ export const EMAIL_SEGMENT_PATTERN = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 export const EMAIL_LINK_TOKEN = '{EMAIL_LINK}';
 
 /**
- * Placeholder token replaced with the Ko-fi link.
+ * Captures the contact email placeholder when splitting a paragraph.
  */
-export const KOFI_LINK_TOKEN = '{KOFI_LINK}';
-
-/**
- * Regex used to split paragraph text by known placeholder tokens.
- */
-export const LINK_TOKEN_PATTERN = /(\{EMAIL_LINK\}|\{KOFI_LINK\})/g;
+export const EMAIL_LINK_TOKEN_PATTERN = /(\{EMAIL_LINK\})/g;
 
 /**
  * Public contact email used for mailto links.
  */
 export const CONTACT_EMAIL = 'kazemi914@live.com';
-
-/**
- * Ko-fi URL used for support links.
- */
-export const KOFI_URL = 'https://ko-fi.com/smakss/';
 
 /**
  * Stable section anchors and the meme illustrations used in the narrative.

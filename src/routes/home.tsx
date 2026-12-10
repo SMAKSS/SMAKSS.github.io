@@ -1,17 +1,28 @@
+import type { loader as rootLoader } from '@/root';
 import { resolveRequestLanguage } from '@/root.utils';
+import { DEFAULT_LANGUAGE } from '@constants/language.constants';
+import { WEBSITE_SCHEMA } from '@constants/site-seo.constants';
 import { HomePage } from '@features/home/HomePage';
 import { fetchCommunityContributionFeeds } from '@features/home/home-community-contribution.server';
 import homeRouteStylesheet from '@features/home/home.route.css?url';
+import { i18n } from '@i18n/index';
 import { createRouteMeta } from '@utils/route-meta.utils';
-import type { LoaderFunctionArgs } from 'react-router';
+import type { LoaderFunctionArgs, MetaFunction } from 'react-router';
 
-export const meta = () => {
-  const title = 'Max Kazemi — Software Engineer Building Web Platforms';
-  const description =
-    'Software engineer building web platforms, from frontend foundations to reliable infrastructure. Founder, open-source contributor, and technical writer.';
-  const url = 'https://smakss.com/';
+/**
+ * Adds localized search metadata and the SMAKSS site name to the homepage.
+ */
+export const meta: MetaFunction<unknown, { root: typeof rootLoader }> = ({ matches }) => {
+  const t = i18n.getFixedT(matches[0]?.loaderData.preferences.language ?? DEFAULT_LANGUAGE);
 
-  return createRouteMeta({ description, title, url });
+  return [
+    ...createRouteMeta({
+      description: t('seo.home.description'),
+      title: t('seo.home.title'),
+      url: WEBSITE_SCHEMA.url,
+    }),
+    { 'script:ld+json': WEBSITE_SCHEMA },
+  ];
 };
 
 /**

@@ -9,22 +9,19 @@ import {
   CONTACT_EMAIL,
   EMAIL_CAPTURE_PATTERN,
   EMAIL_LINK_TOKEN,
+  EMAIL_LINK_TOKEN_PATTERN,
   EMAIL_SEGMENT_PATTERN,
-  KOFI_LINK_TOKEN,
-  KOFI_URL,
-  LINK_TOKEN_PATTERN,
 } from './about.constants';
 
 /**
- * Converts token placeholders and inline emails into clickable links.
+ * Converts contact placeholders and inline email addresses into clickable links.
  */
 const renderParagraphContent = ({
   emailLinkLabel,
-  kofiLinkLabel,
   value,
 }: RenderParagraphContentInputType): ReactNode[] => {
-  if (value.includes(EMAIL_LINK_TOKEN) || value.includes(KOFI_LINK_TOKEN)) {
-    const segments = value.split(LINK_TOKEN_PATTERN);
+  if (value.includes(EMAIL_LINK_TOKEN)) {
+    const segments = value.split(EMAIL_LINK_TOKEN_PATTERN);
 
     return segments.map((segment, index) => {
       if (segment === EMAIL_LINK_TOKEN) {
@@ -38,22 +35,6 @@ const renderParagraphContent = ({
             decoration="underline"
           >
             {emailLinkLabel}
-          </Text>
-        );
-      }
-
-      if (segment === KOFI_LINK_TOKEN) {
-        return (
-          <Text
-            as="a"
-            className="about-inline-link"
-            externalLink
-            href={KOFI_URL}
-            key={`kofi-link-${String(index)}`}
-            underlineOffset
-            decoration="underline"
-          >
-            {kofiLinkLabel}
           </Text>
         );
       }
@@ -132,7 +113,6 @@ export const AboutPage = () => {
             <Text as="p" key={paragraph} className="leading-relaxed md:text-lg" tone="subtle">
               {renderParagraphContent({
                 emailLinkLabel: t('social.email'),
-                kofiLinkLabel: t('social.kofi'),
                 value: paragraph,
               })}
             </Text>
@@ -166,7 +146,6 @@ export const AboutPage = () => {
                     >
                       {renderParagraphContent({
                         emailLinkLabel: t('social.email'),
-                        kofiLinkLabel: t('social.kofi'),
                         value: paragraph,
                       })}
                     </Text>
