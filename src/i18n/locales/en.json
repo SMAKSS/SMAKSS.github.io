@@ -281,6 +281,38 @@
       "hard": "Hard"
     }
   },
+  "packetRelay": {
+    "title": "Packet Relay",
+    "instructions": "Tap a highlighted junction to change its arrow. Route each packet to the exit with the same shape. Packets move one tile per second and are lost if they collide or reach the wrong exit.",
+    "start": "Start round",
+    "replay": "Play again",
+    "time": "Time left",
+    "seconds": "{{seconds}}s",
+    "delivered": "Delivered",
+    "lost": "Lost",
+    "next": "Next packets",
+    "noPackets": "All packets sent",
+    "result": "Round complete. {{delivered}} delivered, {{lost}} lost.",
+    "board": "Packet Relay 5 by 5 board",
+    "junction": "Junction, row {{row}}, column {{column}}, points {{direction}}",
+    "entry": "Entry from the {{name}}",
+    "exit": "{{symbol}} exit",
+    "packet": "{{symbol}} packet, row {{row}}, column {{column}}",
+    "symbols": {
+      "circle": "Circle",
+      "diamond": "Diamond",
+      "triangle": "Triangle"
+    },
+    "directions": {
+      "up": "up",
+      "right": "right",
+      "down": "down"
+    },
+    "entries": {
+      "left": "Left",
+      "top": "Top"
+    }
+  },
   "miniGames": {
     "eyebrow": "Solo Games",
     "title": "Tiny Playground",
