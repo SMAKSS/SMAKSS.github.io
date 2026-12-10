@@ -4,6 +4,13 @@
   "compatibility_date": "2026-02-12",
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
+  "ai": {
+    "binding": "AI",
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ASK_MAX_QUOTA", "class_name": "AskMaxQuota" }],
+  },
+  "migrations": [{ "tag": "ask-max-quota-v1", "new_sqlite_classes": ["AskMaxQuota"] }],
   "assets": {
     "directory": "build/client",
   },

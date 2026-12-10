@@ -1,4 +1,5 @@
 import { Box } from '@components/Box';
+import { AskMax } from '@features/ask-max/AskMax';
 import { Outlet } from 'react-router';
 import type { AppLayoutPropsType } from './app-layout.type';
 import { AppFooter } from './AppFooter';
@@ -25,6 +26,7 @@ export const AppLayout = ({ initialPreferences, quotePromise }: AppLayoutPropsTy
         <Outlet />
       </Box>
       <AppFooter quotePromise={quotePromise} />
+      <AskMax />
       <CookieBanner />
     </Box>
   );

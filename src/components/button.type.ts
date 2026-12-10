@@ -1,4 +1,5 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, ComponentPropsWithRef, ReactNode } from 'react';
+import type { LinkProps } from 'react-router';
 
 /**
  * Supported visual variants for the shared button component.
@@ -19,7 +20,7 @@ type ButtonSharedPropsType = {
    */
   variant?: ButtonVariantType;
   /**
-   * Size preset controlling spacing and font scale.
+   * Size preset for outline, icon, and unstyled buttons. Primary buttons share one size.
    */
   size?: ButtonSizeType;
   /**
@@ -36,11 +37,12 @@ type ButtonSharedPropsType = {
  * Native button rendering mode props.
  */
 export type ButtonAsNativePropsType = ButtonSharedPropsType &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'href'> & {
+  Omit<ComponentPropsWithRef<'button'>, 'children' | 'className' | 'href'> & {
     /**
      * Omit href to keep native button rendering mode.
      */
     href?: undefined;
+    to?: never;
   };
 
 /**
@@ -52,9 +54,19 @@ export type ButtonAsAnchorPropsType = ButtonSharedPropsType &
      * Destination URL for anchor rendering mode.
      */
     href: string;
+    to?: never;
+  };
+
+/**
+ * Internal navigation styled as a button, with React Router prefetch support.
+ */
+export type ButtonAsRouterLinkPropsType = ButtonSharedPropsType &
+  Omit<LinkProps, 'children' | 'className' | 'href'> & {
+    href?: never;
   };
 
 /**
  * Props accepted by the shared button component.
  */
-export type ButtonPropsType = ButtonAsAnchorPropsType | ButtonAsNativePropsType;
+export type ButtonPropsType =
+  ButtonAsAnchorPropsType | ButtonAsNativePropsType | ButtonAsRouterLinkPropsType;

@@ -32,7 +32,7 @@ export const CookieBanner = () => {
   return (
     <Box
       as="section"
-      className="fixed inset-x-0 bottom-4 z-50 mx-auto w-[min(92vw,48rem)] rounded-2xl border border-(--card-border) bg-(--picker-bg)/95 p-4 shadow-lg backdrop-blur"
+      className="site-cookie-banner fixed inset-x-0 bottom-4 z-50 mx-auto w-[min(92vw,48rem)] rounded-2xl border border-(--card-border) bg-(--picker-bg)/95 p-4 shadow-lg backdrop-blur"
     >
       <Box className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Text as="p" className="text-sm leading-relaxed text-(--foreground)/90">

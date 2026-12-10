@@ -281,6 +281,46 @@
       "hard": "Hard"
     }
   },
+  "packetRelay": {
+    "title": "Packet Relay",
+    "instructions": "Start a round to unlock the junctions. Tap one to change its arrow and route packets to matching exits. Packets move one tile per second and are lost if they collide or reach the wrong exit.",
+    "start": "Start round",
+    "running": "Round running",
+    "replay": "Play again",
+    "difficulty": "Difficulty",
+    "levelOption": "{{level}} · {{count}} packets",
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "time": "Time left",
+    "seconds": "{{seconds}}s",
+    "delivered": "Delivered",
+    "lost": "Lost",
+    "next": "Next packets",
+    "noPackets": "All packets sent",
+    "result": "Round complete. {{delivered}} delivered, {{lost}} lost.",
+    "board": "Packet Relay 5 by 5 board",
+    "junction": "Junction, row {{row}}, column {{column}}, points {{direction}}",
+    "entry": "Entry from the {{name}}",
+    "exit": "{{symbol}} exit",
+    "packet": "{{symbol}} packet, row {{row}}, column {{column}}",
+    "symbols": {
+      "circle": "Circle",
+      "diamond": "Diamond",
+      "triangle": "Triangle"
+    },
+    "directions": {
+      "up": "up",
+      "right": "right",
+      "down": "down"
+    },
+    "entries": {
+      "left": "Left",
+      "top": "Top"
+    }
+  },
   "miniGames": {
     "eyebrow": "Solo Games",
     "title": "Tiny Playground",
@@ -307,6 +347,20 @@
     "pageLabel": "About",
     "backHome": "Back home",
     "contents": "On this page"
+  },
+  "askMax": {
+    "title": "Ask about Max",
+    "description": "AI-generated answers from my public profile, projects and writing.",
+    "placeholder": "Ask about Max…",
+    "showPanel": "Expand Ask about Max",
+    "hidePanel": "Collapse Ask about Max",
+    "submit": "Ask",
+    "pending": "Looking through the public sources…",
+    "sources": "Sources",
+    "noAnswer": "I couldn’t find an answer in Max’s public sources.",
+    "limit": "Today’s question limit has been reached. You can ask again after midnight UTC.",
+    "invalid": "Enter a question of up to 400 characters.",
+    "unavailable": "Ask about Max is temporarily unavailable. Try again later."
   },
   "aboutContent": {
     "name": "Max Kazemi",

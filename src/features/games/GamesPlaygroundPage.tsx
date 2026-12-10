@@ -7,6 +7,7 @@ import { useAppTranslation } from '@i18n/use-app-translation.hook';
 import { useMemo } from 'react';
 import { MathSprintGame } from './MathSprintGame';
 import { MemoryPatternGame } from './MemoryPatternGame';
+import { PacketRelayGame } from './PacketRelayGame';
 import { RapidClickGame } from './RapidClickGame';
 import { ReactionTimeGame } from './ReactionTimeGame';
 import { SoloMiniGame } from './SoloMiniGame';
@@ -51,6 +52,11 @@ export const GamesPlaygroundPage = ({
         id: 'timing-lock',
         render: () => <TimingLockGame />,
         label: t('timingGame.title'),
+      },
+      {
+        id: 'packet-relay',
+        render: () => <PacketRelayGame />,
+        label: t('packetRelay.title'),
       },
     ];
   }, [t]);

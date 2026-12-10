@@ -1,15 +1,12 @@
 import { cn } from '@utils/cn.utils';
+import { Link } from 'react-router';
 import {
   BUTTON_BASE_CLASSNAME,
   BUTTON_SIZE_CLASSNAMES,
   BUTTON_VARIANT_CLASSNAMES,
 } from './button.constants';
 import './button.css';
-import type {
-  ButtonAsAnchorPropsType,
-  ButtonAsNativePropsType,
-  ButtonPropsType,
-} from './button.type';
+import type { ButtonPropsType } from './button.type';
 
 /**
  * Shared button primitive with variant-based styling.
@@ -23,19 +20,17 @@ export const Button = ({
   const computedClassName = cn(
     BUTTON_BASE_CLASSNAME,
     BUTTON_VARIANT_CLASSNAMES[variant],
-    BUTTON_SIZE_CLASSNAMES[size],
+    variant === 'primary' ? undefined : BUTTON_SIZE_CLASSNAMES[size],
     className,
   );
 
-  if ('href' in rest) {
-    const anchorProps = rest as Omit<ButtonAsAnchorPropsType, 'className' | 'size' | 'variant'>;
-
-    return <a className={computedClassName} {...anchorProps} />;
+  if (rest.to !== undefined) {
+    return <Link className={computedClassName} {...rest} />;
   }
 
-  const buttonProps = rest as Omit<ButtonAsNativePropsType, 'className' | 'size' | 'variant'>;
+  if (rest.href !== undefined) {
+    return <a className={computedClassName} {...rest} />;
+  }
 
-  return (
-    <button className={computedClassName} type={buttonProps.type ?? 'button'} {...buttonProps} />
-  );
+  return <button className={computedClassName} {...rest} type={rest.type ?? 'button'} />;
 };

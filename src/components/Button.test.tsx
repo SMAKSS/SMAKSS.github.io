@@ -1,4 +1,5 @@
 import { renderToStaticMarkup as render } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { Button } from './Button';
 
@@ -33,6 +34,22 @@ describe('Button', () => {
     expect(markup).toContain('px-3');
     expect(markup).toContain('rounded-full');
     expect(markup).toContain('text-(--muted-foreground)');
+  });
+
+  it('gives internal links and native actions the same primary button classes', () => {
+    const link = render(
+      <MemoryRouter>
+        <Button prefetch="intent" to="/about">
+          About
+        </Button>
+      </MemoryRouter>,
+    );
+    const button = render(<Button>Start</Button>);
+    const classAttribute = /class="([^"]+)"/;
+
+    expect(link).toContain('href="/about"');
+    expect(link).toContain('button-primary');
+    expect(classAttribute.exec(link)?.[1]).toBe(classAttribute.exec(button)?.[1]);
   });
 
   it('forwards disabled and aria props in native mode', () => {

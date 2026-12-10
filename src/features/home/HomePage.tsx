@@ -1,5 +1,6 @@
 import { ROUTE_PATHS } from '@app/router/router.constants';
 import { Box } from '@components/Box';
+import { Button } from '@components/Button';
 import { ArrowIcon } from '@components/Icon';
 import { Text } from '@components/Text';
 import { useAppTranslation } from '@i18n/use-app-translation.hook';
@@ -30,9 +31,14 @@ export const HomePage = ({ communityContributionFeeds }: HomePagePropsType) => {
           <Text as="p" className="home-intro-description">
             {t('hero.description')}
           </Text>
-          <Link className="home-primary-link" prefetch="intent" to={ROUTE_PATHS.ABOUT}>
+          <Button
+            className="home-primary-action"
+            prefetch="intent"
+            to={ROUTE_PATHS.ABOUT}
+            variant="primary"
+          >
             {t('hero.secondaryCta')}
-          </Link>
+          </Button>
         </Box>
         <HomeSystemsIllustration />
       </Box>
