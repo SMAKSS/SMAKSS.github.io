@@ -28,6 +28,10 @@ To build and run the site in the local Cloudflare Worker runtime, use `pnpm cf:d
 
 The site supports English and Persian, including right-to-left layout, and light and dark themes. Language and theme preferences are stored as site preferences. Reduced-motion preferences are respected by animated sections.
 
+## Ask about Max
+
+The site-wide Ask about Max composer answers questions from [curated public sources](src/features/ask-max/ask-max-sources.server.ts). Update those summaries when the source material changes. The Worker uses Workers AI and a SQLite-backed Durable Object to allow up to 100 model attempts across the site each day, resetting at midnight UTC. Only the budget counter is stored by the feature. Local model calls require an authenticated Cloudflare session.
+
 ## Public profile and crawler settings
 
 The [professional profile](public/professional-profile.json) is a standalone JSON-LD resource linked in the document head for tools that follow `describedby` links. It is directly accessible by URL. The [response header](public/_headers) asks search engines to omit the file from their results. Keep the profile limited to information intended for anyone who fetches it.

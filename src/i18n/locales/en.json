@@ -348,6 +348,20 @@
     "backHome": "Back home",
     "contents": "On this page"
   },
+  "askMax": {
+    "title": "Ask about Max",
+    "description": "AI-generated answers from my public profile, projects and writing.",
+    "placeholder": "Ask about Max…",
+    "showPanel": "Expand Ask about Max",
+    "hidePanel": "Collapse Ask about Max",
+    "submit": "Ask",
+    "pending": "Looking through the public sources…",
+    "sources": "Sources",
+    "noAnswer": "I couldn’t find an answer in Max’s public sources.",
+    "limit": "Today’s question limit has been reached. You can ask again after midnight UTC.",
+    "invalid": "Enter a question of up to 400 characters.",
+    "unavailable": "Ask about Max is temporarily unavailable. Try again later."
+  },
   "aboutContent": {
     "name": "Max Kazemi",
     "headline": "Software Engineer building web platforms",

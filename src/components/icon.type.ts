@@ -40,6 +40,6 @@ export type SocialIconPropsType = {
  * Direction and optional styling for a shared navigation arrow.
  */
 export type ArrowIconPropsType = {
-  direction: 'left' | 'right' | 'up-right' | 'down';
+  direction: 'left' | 'right' | 'up' | 'up-right' | 'down';
   className?: string;
 };

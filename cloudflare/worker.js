@@ -1,4 +1,7 @@
 import { createRequestHandler } from '@react-router/cloudflare';
+import { handleAskMaxRequest } from '../src/features/ask-max/ask-max.server';
+
+export { AskMaxQuota } from './ask-max-quota';
 
 /**
  * Cloudflare Worker entry that serves static assets first and falls back to
@@ -32,6 +35,14 @@ export default {
    * Handles incoming requests in the Cloudflare Worker runtime.
    */
   async fetch(request, env, context) {
+    if (new URL(request.url).pathname === '/api/ask-max') {
+      return handleAskMaxRequest({
+        request,
+        reserve: () => env.ASK_MAX_QUOTA.getByName('site').reserve(),
+        runModel: (model, input) => env.AI.run(model, input),
+      });
+    }
+
     if (env.ASSETS !== undefined && env.ASSETS !== null && isAssetRequest(request)) {
       const assetResponse = await env.ASSETS.fetch(request);
 

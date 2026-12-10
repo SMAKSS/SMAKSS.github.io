@@ -118,28 +118,25 @@ export const SocialIcon = ({ id }: SocialIconPropsType) => {
   );
 };
 
-/**
- * Renders a consistent directional arrow for navigation and external links.
- */
-export const ArrowIcon = ({ direction, className = 'size-4' }: ArrowIconPropsType) => {
-  const path =
-    direction === 'up-right'
-      ? 'M7 17 17 7M8 7h9v9'
-      : direction === 'down'
-        ? 'M12 5v14m-6-6 6 6 6-6'
-        : direction === 'left'
-          ? 'M19 12H5m6-6-6 6 6 6'
-          : 'M5 12h14m-6-6 6 6-6 6';
-
-  return (
-    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
-      <path
-        d={path}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.75"
-      />
-    </svg>
-  );
+const arrowPaths: Record<ArrowIconPropsType['direction'], string> = {
+  left: 'M19 12H5m6-6-6 6 6 6',
+  right: 'M5 12h14m-6-6 6 6-6 6',
+  up: 'M12 19V5m-6 6 6-6 6 6',
+  'up-right': 'M7 17 17 7M8 7h9v9',
+  down: 'M12 5v14m-6-6 6 6 6-6',
 };
+
+/**
+ * Renders a consistent directional arrow.
+ */
+export const ArrowIcon = ({ direction, className = 'size-4' }: ArrowIconPropsType) => (
+  <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
+    <path
+      d={arrowPaths[direction]}
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.75"
+    />
+  </svg>
+);
