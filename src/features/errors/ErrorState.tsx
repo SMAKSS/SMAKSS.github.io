@@ -1,6 +1,6 @@
 import { Box } from '@components/Box';
+import { Button } from '@components/Button';
 import { Text } from '@components/Text';
-import { Link } from 'react-router';
 import type { ErrorStatePropsType } from './error-state.type';
 
 /**
@@ -46,12 +46,9 @@ export const ErrorState = ({
           {description}
         </Text>
 
-        <Link
-          className="inline-flex rounded-lg border border-(--card-border) bg-(--picker-bg) px-4 py-2 text-sm font-semibold text-(--foreground) transition hover:border-(--accent) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)"
-          to={actionTo}
-        >
+        <Button to={actionTo} variant="primary">
           {actionLabel}
-        </Link>
+        </Button>
       </Box>
     </Box>
   );

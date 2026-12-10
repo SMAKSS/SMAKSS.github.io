@@ -3,10 +3,11 @@ import {
   PACKET_RELAY_DURATION_SECONDS,
   PACKET_RELAY_ENTRY_CELLS,
   PACKET_RELAY_OFFSETS,
-  PACKET_RELAY_WAVE,
+  PACKET_RELAY_WAVES,
 } from './packet-relay-game.constants';
 import type {
   AdvancePacketRelayRoundInputType,
+  PacketRelayDifficultyType,
   PacketRelayDirectionType,
   PacketRelayPacketType,
   PacketRelayRoundType,
@@ -31,8 +32,11 @@ export const getPacketRelayDirection = ({
 /**
  * Creates an empty board with the switches in their starting positions.
  */
-export const createPacketRelayRound = (): PacketRelayRoundType => ({
+export const createPacketRelayRound = (
+  difficulty: PacketRelayDifficultyType = 'medium',
+): PacketRelayRoundType => ({
   phase: 'ready',
+  difficulty,
   elapsedSeconds: 0,
   nextArrival: 0,
   packets: [],
@@ -42,7 +46,7 @@ export const createPacketRelayRound = (): PacketRelayRoundType => ({
 });
 
 const addScheduledPacket = (round: PacketRelayRoundType): PacketRelayRoundType => {
-  const arrival = PACKET_RELAY_WAVE[round.nextArrival];
+  const arrival = PACKET_RELAY_WAVES[round.difficulty][round.nextArrival];
   if (arrival?.beat !== round.elapsedSeconds) {
     return round;
   }
@@ -61,8 +65,10 @@ const addScheduledPacket = (round: PacketRelayRoundType): PacketRelayRoundType =
 /**
  * Starts a fresh round and places the opening packet at its entry.
  */
-export const startPacketRelayRound = (): PacketRelayRoundType =>
-  addScheduledPacket({ ...createPacketRelayRound(), phase: 'running' });
+export const startPacketRelayRound = (
+  difficulty: PacketRelayDifficultyType = 'medium',
+): PacketRelayRoundType =>
+  addScheduledPacket({ ...createPacketRelayRound(difficulty), phase: 'running' });
 
 const advanceBeat = (round: PacketRelayRoundType): PacketRelayRoundType => {
   const moved = round.packets.map((packet) => {

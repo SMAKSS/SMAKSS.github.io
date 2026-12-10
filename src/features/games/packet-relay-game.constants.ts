@@ -1,5 +1,6 @@
 import type {
   PacketRelayArrivalType,
+  PacketRelayDifficultyType,
   PacketRelayDirectionType,
   PacketRelayEntryType,
   PacketRelayTileType,
@@ -59,24 +60,43 @@ export const PACKET_RELAY_BOARD: readonly (PacketRelayTileType | null)[] = [
   null,
 ];
 
-/**
- * Time-ordered arrivals for a repeatable 30-second round.
- */
-export const PACKET_RELAY_WAVE: readonly PacketRelayArrivalType[] = [
-  { beat: 0, entry: 'left', symbol: 'circle' },
-  { beat: 3, entry: 'top', symbol: 'diamond' },
-  { beat: 5, entry: 'left', symbol: 'triangle' },
-  { beat: 8, entry: 'left', symbol: 'circle' },
-  { beat: 9, entry: 'top', symbol: 'diamond' },
-  { beat: 12, entry: 'left', symbol: 'diamond' },
-  { beat: 14, entry: 'top', symbol: 'triangle' },
-  { beat: 16, entry: 'left', symbol: 'circle' },
-  { beat: 17, entry: 'top', symbol: 'triangle' },
-  { beat: 20, entry: 'left', symbol: 'triangle' },
-  { beat: 22, entry: 'top', symbol: 'diamond' },
-  { beat: 24, entry: 'left', symbol: 'circle' },
-  { beat: 25, entry: 'top', symbol: 'triangle' },
+const arrivals: readonly PacketRelayArrivalType[] = [
+  { beat: 0, entry: 'left', symbol: 'circle', minimumDifficulty: 'easy' },
+  { beat: 1, entry: 'top', symbol: 'triangle', minimumDifficulty: 'hard' },
+  { beat: 3, entry: 'top', symbol: 'diamond', minimumDifficulty: 'easy' },
+  { beat: 4, entry: 'left', symbol: 'diamond', minimumDifficulty: 'hard' },
+  { beat: 5, entry: 'left', symbol: 'triangle', minimumDifficulty: 'easy' },
+  { beat: 7, entry: 'top', symbol: 'diamond', minimumDifficulty: 'hard' },
+  { beat: 8, entry: 'left', symbol: 'circle', minimumDifficulty: 'medium' },
+  { beat: 9, entry: 'top', symbol: 'diamond', minimumDifficulty: 'easy' },
+  { beat: 10, entry: 'top', symbol: 'triangle', minimumDifficulty: 'hard' },
+  { beat: 12, entry: 'left', symbol: 'diamond', minimumDifficulty: 'easy' },
+  { beat: 14, entry: 'top', symbol: 'triangle', minimumDifficulty: 'medium' },
+  { beat: 15, entry: 'left', symbol: 'diamond', minimumDifficulty: 'hard' },
+  { beat: 16, entry: 'left', symbol: 'circle', minimumDifficulty: 'medium' },
+  { beat: 17, entry: 'top', symbol: 'triangle', minimumDifficulty: 'easy' },
+  { beat: 20, entry: 'left', symbol: 'triangle', minimumDifficulty: 'medium' },
+  { beat: 22, entry: 'top', symbol: 'diamond', minimumDifficulty: 'easy' },
+  { beat: 24, entry: 'left', symbol: 'circle', minimumDifficulty: 'easy' },
+  { beat: 25, entry: 'top', symbol: 'triangle', minimumDifficulty: 'medium' },
 ];
+
+/**
+ * Difficulty options in display order.
+ */
+export const PACKET_RELAY_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+
+/**
+ * Time-ordered arrivals, with denser traffic on higher difficulties.
+ */
+export const PACKET_RELAY_WAVES: Record<
+  PacketRelayDifficultyType,
+  readonly PacketRelayArrivalType[]
+> = {
+  easy: arrivals.filter(({ minimumDifficulty }) => minimumDifficulty === 'easy'),
+  medium: arrivals.filter(({ minimumDifficulty }) => minimumDifficulty !== 'hard'),
+  hard: arrivals,
+};
 
 /**
  * Cell movement on each direction of the fixed board.
@@ -86,13 +106,3 @@ export const PACKET_RELAY_OFFSETS: Record<PacketRelayDirectionType, number> = {
   right: 1,
   down: PACKET_RELAY_BOARD_SIZE,
 };
-
-/**
- * Arrows used to show the outgoing direction of a tile.
- */
-export const PACKET_RELAY_ARROWS = { up: '↑', right: '→', down: '↓' } as const;
-
-/**
- * Visible symbols distinguish packet destinations independently of colour.
- */
-export const PACKET_RELAY_SYMBOLS = { circle: '●', diamond: '◆', triangle: '▲' } as const;

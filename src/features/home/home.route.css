@@ -351,22 +351,10 @@ html[dir='rtl'] .home-slider-feed-list {
   margin-top: 0.75rem;
   max-width: 36rem;
 }
-.home-primary-link {
-  align-items: center;
-  background: var(--primary-button-bg);
-  border-radius: 0.5rem;
-  color: var(--primary-button-fg);
-  display: inline-flex;
-  font-size: 0.9rem;
-  font-weight: 600;
-  justify-content: center;
-  margin-top: 1.5rem;
+.home-primary-action.button-primary {
   min-height: 2.75rem;
+  margin-block-start: 1.5rem;
   padding: 0.65rem 1.1rem;
-  transition: background 160ms ease;
-}
-.home-primary-link:hover {
-  background: var(--primary-button-hover);
 }
 .home-contributions {
   padding-top: 2rem;
@@ -439,12 +427,10 @@ html[dir='rtl'] .home-slider-feed-list {
   margin-top: 0.35rem;
   max-width: 28rem;
 }
-html[dir='rtl'] .home-primary-link svg,
 html[dir='rtl'] .home-explore-link svg {
   transform: scaleX(-1);
 }
-.home-page a:focus-visible,
-.home-page button:focus-visible {
+.home-page :is(a, button):not(.button-primary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -472,7 +458,6 @@ html[dir='rtl'] .home-explore-link svg {
   .home-slider-picture-combined-layer,
   .home-slider-feed,
   .home-slider-feed-list-skeleton li,
-  .home-primary-link,
   .home-explore-link {
     animation: none;
     transition: none;

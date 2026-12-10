@@ -13,8 +13,7 @@ export const BUTTON_VARIANT_CLASSNAMES: Record<ButtonVariantType, string> = {
   icon: 'rounded-full border-(--card-border) bg-(--picker-bg) text-(--muted-foreground) hover:text-(--foreground)',
   outline:
     'rounded-full border-(--card-border) bg-transparent font-medium text-(--foreground) hover:border-(--accent) hover:text-(--accent)',
-  primary:
-    'button-primary rounded-full border-transparent font-semibold text-(--primary-button-fg)',
+  primary: 'button-primary',
   unstyled: '',
 };
 

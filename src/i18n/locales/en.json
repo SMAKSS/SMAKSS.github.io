@@ -283,9 +283,17 @@
   },
   "packetRelay": {
     "title": "Packet Relay",
-    "instructions": "Tap a highlighted junction to change its arrow. Route each packet to the exit with the same shape. Packets move one tile per second and are lost if they collide or reach the wrong exit.",
+    "instructions": "Start a round to unlock the junctions. Tap one to change its arrow and route packets to matching exits. Packets move one tile per second and are lost if they collide or reach the wrong exit.",
     "start": "Start round",
+    "running": "Round running",
     "replay": "Play again",
+    "difficulty": "Difficulty",
+    "levelOption": "{{level}} · {{count}} packets",
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
     "time": "Time left",
     "seconds": "{{seconds}}s",
     "delivered": "Delivered",

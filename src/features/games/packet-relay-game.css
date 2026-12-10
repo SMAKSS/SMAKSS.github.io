@@ -28,9 +28,13 @@
   border-radius: 0.5rem;
   background: color-mix(in srgb, var(--picker-bg) 54%, var(--background));
   color: var(--muted-foreground);
-  font-size: clamp(1.15rem, 5vw, 1.65rem);
-  line-height: 1;
   user-select: none;
+}
+
+.packet-relay-direction-icon,
+.packet-relay-symbol-icon {
+  inline-size: clamp(1.1rem, 5.4vw, 1.6rem);
+  block-size: auto;
 }
 
 .packet-relay-cell[data-kind='empty'] {
@@ -44,15 +48,36 @@
 }
 
 .packet-relay-cell[data-kind='junction'] {
-  border-color: var(--accent);
-  background: var(--picker-bg);
-  color: var(--accent);
-  font-weight: 700;
+  border-color: var(--primary-button-bg);
+  background: var(--primary-button-bg);
+  color: var(--primary-button-fg);
   touch-action: manipulation;
+  transition: none;
+}
+
+.packet-relay-cell[data-kind='junction']:enabled:hover {
+  border-color: var(--primary-button-hover);
+  background: var(--primary-button-hover);
+}
+
+.packet-relay-cell[data-kind='junction']:enabled .packet-relay-direction-icon path {
+  stroke-width: 2.5;
 }
 
 .packet-relay-cell[data-kind='junction']:disabled {
-  opacity: 0.6;
+  border-color: var(--muted-foreground);
+  border-style: dashed;
+  background: var(--background);
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.packet-relay-switch-icon {
+  position: absolute;
+  inset-block-end: 0.15rem;
+  inset-inline-end: 0.2rem;
+  inline-size: 0.8rem;
+  block-size: auto;
 }
 
 .packet-relay [data-symbol='circle'] {
@@ -80,8 +105,16 @@
   position: absolute;
   inset-block-start: 0.15rem;
   inset-inline-end: 0.2rem;
+  display: grid;
+  place-items: center;
+  padding: 0.1rem;
+  border-radius: 0.25rem;
+  background: var(--background);
   color: var(--packet-relay-colour);
-  font-size: 0.7rem;
+}
+
+.packet-relay-junction-packet .packet-relay-symbol-icon {
+  inline-size: 0.7rem;
 }
 
 .packet-relay-stat {
@@ -113,7 +146,8 @@
   font-size: 0.75rem;
 }
 
-.packet-relay-incoming > [aria-hidden] {
+.packet-relay-incoming > .packet-relay-symbol-icon {
+  inline-size: 0.85rem;
   color: var(--packet-relay-colour);
 }
 .packet-relay {

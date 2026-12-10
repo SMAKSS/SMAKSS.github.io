@@ -1,8 +1,23 @@
 .button-primary {
-  background: var(--primary-button-bg);
+  min-height: 2.25rem;
+  padding: 0.4rem 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--primary-button-bg);
+  color: var(--primary-button-fg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  touch-action: manipulation;
+  transition: background-color 160ms ease;
 }
 
-.button-primary:hover {
-  background: var(--primary-button-hover);
-  transform: translateY(-1px);
+.button-primary:not(:disabled):hover {
+  background-color: var(--primary-button-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary {
+    transition: none;
+  }
 }

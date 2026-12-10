@@ -37,8 +37,11 @@ describe('Packet Relay', () => {
     expect(afterCollision.packets).toHaveLength(0);
   });
 
-  it('allows every packet on the fixed board to be delivered in one round', () => {
-    let round = startPacketRelayRound();
+  it.each([
+    { difficulty: 'easy', delivered: 8 },
+    { difficulty: 'medium', delivered: 13 },
+  ] as const)('allows every packet on $difficulty to be delivered', ({ difficulty, delivered }) => {
+    let round = startPacketRelayRound(difficulty);
     const westJunction = 11;
     const eastJunction = 13;
     const switches = [
@@ -63,7 +66,47 @@ describe('Packet Relay', () => {
     }
 
     expect(advancePacketRelayRound({ round, elapsedSeconds: 30 })).toMatchObject({
-      delivered: 13,
+      delivered,
+      lost: 0,
+      packets: [],
+      phase: 'finished',
+    });
+  });
+
+  it('adds tighter turns on Hard while allowing all 18 packets to be delivered', () => {
+    let round = startPacketRelayRound('hard');
+    const left = 11;
+    const right = 13;
+    const switches = [
+      [3, right],
+      [5, left],
+      [5, right],
+      [8, right],
+      [9, left],
+      [9, right],
+      [12, right],
+      [13, left],
+      [15, right],
+      [16, right],
+      [17, left],
+      [18, right],
+      [19, right],
+      [21, left],
+      [24, right],
+      [25, left],
+      [27, right],
+    ] as const;
+
+    expect(advancePacketRelayRound({ round, elapsedSeconds: 1 }).packets).toHaveLength(2);
+    for (const [elapsedSeconds, cell] of switches) {
+      round = togglePacketRelayJunction({
+        round: advancePacketRelayRound({ round, elapsedSeconds }),
+        cell,
+      });
+    }
+
+    expect(advancePacketRelayRound({ round, elapsedSeconds: 30 })).toMatchObject({
+      delivered: 18,
       lost: 0,
       packets: [],
       phase: 'finished',

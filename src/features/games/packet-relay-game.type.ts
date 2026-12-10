@@ -14,6 +14,11 @@ export type PacketRelayDirectionType = 'up' | 'right' | 'down';
 export type PacketRelayEntryType = 'left' | 'top';
 
 /**
+ * Traffic levels available on the fixed board.
+ */
+export type PacketRelayDifficultyType = 'easy' | 'medium' | 'hard';
+
+/**
  * A playable cell on the fixed board.
  */
 export type PacketRelayTileType =
@@ -28,6 +33,7 @@ export type PacketRelayTileType =
 export type PacketRelayArrivalType = {
   beat: number;
   entry: PacketRelayEntryType;
+  minimumDifficulty: PacketRelayDifficultyType;
   symbol: PacketRelaySymbolType;
 };
 
@@ -44,6 +50,7 @@ export type PacketRelayPacketType = {
  */
 export type PacketRelayRoundType = {
   phase: 'ready' | 'running' | 'finished';
+  difficulty: PacketRelayDifficultyType;
   elapsedSeconds: number;
   nextArrival: number;
   packets: PacketRelayPacketType[];
@@ -58,6 +65,21 @@ export type PacketRelayRoundType = {
 export type PacketRelayBoardPropsType = {
   round: PacketRelayRoundType;
   onToggle: (cell: number) => void;
+};
+
+/**
+ * Shape used to draw a packet, exit, or queue icon.
+ */
+export type PacketRelaySymbolIconPropsType = {
+  symbol: PacketRelaySymbolType;
+};
+
+/**
+ * Availability and route setting shown on a junction's control icon.
+ */
+export type PacketRelaySwitchIconPropsType = {
+  locked: boolean;
+  flipped: boolean;
 };
 
 /**

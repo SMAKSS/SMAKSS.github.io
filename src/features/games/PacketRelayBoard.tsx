@@ -1,12 +1,9 @@
 import { Box } from '@components/Box';
 import { Button } from '@components/Button';
+import { ArrowIcon } from '@components/Icon';
 import { useAppTranslation } from '@i18n/use-app-translation.hook';
-import {
-  PACKET_RELAY_ARROWS,
-  PACKET_RELAY_BOARD,
-  PACKET_RELAY_BOARD_SIZE,
-  PACKET_RELAY_SYMBOLS,
-} from './packet-relay-game.constants';
+import { PacketRelaySwitchIcon, PacketRelaySymbolIcon } from './PacketRelayIcons';
+import { PACKET_RELAY_BOARD, PACKET_RELAY_BOARD_SIZE } from './packet-relay-game.constants';
 import type { PacketRelayBoardPropsType } from './packet-relay-game.type';
 import { getPacketRelayDirection } from './packet-relay-game.utils';
 
@@ -16,6 +13,7 @@ import { getPacketRelayDirection } from './packet-relay-game.utils';
 export const PacketRelayBoard = ({ onToggle, round }: PacketRelayBoardPropsType) => {
   const { t } = useAppTranslation();
   const packetsByCell = new Map(round.packets.map((packet) => [packet.cell, packet]));
+  const locked = round.phase !== 'running';
 
   return (
     <Box
@@ -34,11 +32,11 @@ export const PacketRelayBoard = ({ onToggle, round }: PacketRelayBoardPropsType)
         const packet = packetsByCell.get(cell);
         const row = Math.floor(cell / PACKET_RELAY_BOARD_SIZE) + 1;
         const column = (cell % PACKET_RELAY_BOARD_SIZE) + 1;
-        const direction = getPacketRelayDirection({
-          tile,
-          flipped: round.flipped[cell] === true,
-        });
-        const arrow = direction === undefined ? null : PACKET_RELAY_ARROWS[direction];
+        const flipped = round.flipped[cell] === true;
+        const direction = getPacketRelayDirection({ tile, flipped });
+        const arrow = direction && (
+          <ArrowIcon className="packet-relay-direction-icon" direction={direction} />
+        );
 
         if (tile.kind === 'junction' && direction !== undefined) {
           return (
@@ -60,16 +58,17 @@ export const PacketRelayBoard = ({ onToggle, round }: PacketRelayBoardPropsType)
               className="packet-relay-cell"
               data-kind="junction"
               data-symbol={packet?.symbol}
-              disabled={round.phase !== 'running'}
+              disabled={locked}
               key={cell}
               onClick={() => onToggle(cell)}
               size="none"
               variant="unstyled"
             >
-              <span aria-hidden="true">{arrow}</span>
+              {arrow}
+              <PacketRelaySwitchIcon flipped={flipped} locked={locked} />
               {packet ? (
                 <span aria-hidden="true" className="packet-relay-junction-packet">
-                  {PACKET_RELAY_SYMBOLS[packet.symbol]}
+                  <PacketRelaySymbolIcon symbol={packet.symbol} />
                 </span>
               ) : null}
             </Button>
@@ -98,7 +97,7 @@ export const PacketRelayBoard = ({ onToggle, round }: PacketRelayBoardPropsType)
             key={cell}
             role={label === undefined ? undefined : 'img'}
           >
-            {symbol === undefined ? arrow : PACKET_RELAY_SYMBOLS[symbol]}
+            {symbol === undefined ? arrow : <PacketRelaySymbolIcon symbol={symbol} />}
           </Box>
         );
       })}
