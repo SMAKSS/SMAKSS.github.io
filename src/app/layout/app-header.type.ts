@@ -61,10 +61,6 @@ export type AppHeaderNavItemType = {
    */
   end?: boolean;
   /**
-   * Optional prefetch strategy used by React Router links.
-   */
-  prefetch?: 'intent';
-  /**
    * Application route destination.
    */
   to: string;

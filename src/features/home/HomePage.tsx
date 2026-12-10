@@ -30,7 +30,7 @@ export const HomePage = ({ communityContributionFeeds }: HomePagePropsType) => {
           <Text as="p" className="home-intro-description">
             {t('hero.description')}
           </Text>
-          <Link className="home-primary-link" to={ROUTE_PATHS.ABOUT}>
+          <Link className="home-primary-link" prefetch="intent" to={ROUTE_PATHS.ABOUT}>
             {t('hero.secondaryCta')}
           </Link>
         </Box>
@@ -49,7 +49,7 @@ export const HomePage = ({ communityContributionFeeds }: HomePagePropsType) => {
           </Text>
         </Box>
         <Box className="home-explore-links">
-          <Link className="home-explore-link" to={ROUTE_PATHS.TOOLS}>
+          <Link className="home-explore-link" prefetch="intent" to={ROUTE_PATHS.TOOLS}>
             <Box>
               <Text as="span" className="home-explore-name">
                 {t('nav.tools')}
@@ -60,7 +60,7 @@ export const HomePage = ({ communityContributionFeeds }: HomePagePropsType) => {
             </Box>
             <ArrowIcon direction="right" />
           </Link>
-          <Link className="home-explore-link" to={ROUTE_PATHS.PLAYGROUND}>
+          <Link className="home-explore-link" prefetch="intent" to={ROUTE_PATHS.PLAYGROUND}>
             <Box>
               <Text as="span" className="home-explore-name">
                 {t('nav.playground')}

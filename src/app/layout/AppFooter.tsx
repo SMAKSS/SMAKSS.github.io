@@ -51,7 +51,7 @@ export const AppFooter = ({ quotePromise }: AppFooterPropsType) => {
   return (
     <Box as="footer" aria-label={t('footer.label')} className="site-footer">
       <Box className="site-footer-inner mx-auto w-full max-w-6xl px-6 md:px-10">
-        <Link className="site-footer-brand" to={ROUTE_PATHS.HOME}>
+        <Link className="site-footer-brand" prefetch="intent" to={ROUTE_PATHS.HOME}>
           {t('brand')}
         </Link>
 
