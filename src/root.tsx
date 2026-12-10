@@ -141,7 +141,7 @@ export const meta = () => {
     {
       name: 'description',
       content:
-        'Personal website of Max Kazemi - software engineer focused on frontend platforms and web infrastructure.',
+        'Personal website of Max Kazemi, a software engineer who builds products end to end.',
     },
     { name: 'theme-color', content: '#18243b' },
     { property: 'og:site_name', content: 'SMAKSS' },

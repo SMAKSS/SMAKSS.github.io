@@ -6,8 +6,10 @@
   "alternateName": "SMAKSS",
   "jobTitle": "Software Engineer",
   "url": "https://smakss.com/about",
-  "description": "I’m a software engineer with more than eight years of experience building web products, SaaS and internal tools. I build frontend platforms with React and TypeScript, design reusable component systems and SDKs, and build Node.js APIs and multi-tenant integrations. My work includes partner settings and support portals, merchant tools and Shopify storefront components. I co-founded a Shopify SaaS product, led frontend modernisation and mentored engineers. I contribute to open source through npm packages and technical writing.",
+  "description": "I’m a software engineer with more than eight years of experience building web products, SaaS and internal tools. I take products from discovery and prototyping through implementation, rollout and operation, working across interfaces, backend services, data and integrations. I’ve co-founded a Shopify SaaS product, built merchant tools and storefront SDKs, and delivered fintech support portals and partner integrations. I work primarily in JavaScript and TypeScript, with experience using Go, Python, Rust and SQL. I pick up unfamiliar technologies quickly. When a mobile release was blocked, I learned enough Go in a week to extend a backend service and shipped the changes the following week.",
   "knowsAbout": [
+    "End-to-end product engineering",
+    "Product discovery, prototyping and delivery",
     "JavaScript",
     "TypeScript",
     "React",
@@ -19,9 +21,11 @@
     "Web accessibility and performance optimisation",
     "Node.js",
     "REST and GraphQL API design and integration",
+    "SQL",
     "PostgreSQL",
     "Multi-tenant SaaS",
     "Shopify app development",
+    "Shopify Liquid and theme extensions",
     "Cloudflare Workers",
     "SDK design and developer tooling",
     "Monorepos, GitHub Actions and GitLab CI/CD",
@@ -38,7 +42,7 @@
     {
       "@type": "Thing",
       "name": "Go",
-      "description": "Working knowledge from writing Go in a fintech engineering role."
+      "description": "Learned enough Go in one week to extend a fintech remote configuration service and shipped the backend changes the following week."
     },
     {
       "@type": "Thing",
@@ -64,6 +68,16 @@
   "subjectOf": [
     {
       "@type": "CreativeWork",
+      "name": "End-to-end support portal migration",
+      "description": "Owned a fintech support portal migration from discovery to rollout. Worked with support teams to clarify requirements, prototyped workflows, built new services and migrated existing capabilities for staff and partners within one month."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Go backend delivery for a mobile release",
+      "description": "Took on backend changes to a remote configuration service when a mobile release was blocked. Learned Go in the first week and shipped the changes in the second, unblocking the release."
+    },
+    {
+      "@type": "CreativeWork",
       "name": "Faster fintech partner onboarding",
       "description": "Built a configurable Node.js and TypeScript orchestration layer that reduced partner onboarding from approximately eight weeks to two weeks."
     },
@@ -76,6 +90,11 @@
       "@type": "CreativeWork",
       "name": "Shopify storefront and merchant tooling",
       "description": "Co-founded a Shopify SaaS product and built a React and TypeScript widget editor with live previews and undo/redo. Used Web Components and Shadow DOM in storefront tooling to isolate merchant widgets and support theme customisation."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Cross-theme Shopify discount SDK",
+      "description": "Designed and shipped a discount-display SDK that shared logic across Shopify storefront themes and admin previews. Built adapters for Shopify Liquid, APIs and local admin state, and used Web Components and Shadow DOM to isolate the display from theme styling."
     },
     {
       "@type": "CreativeWork",
