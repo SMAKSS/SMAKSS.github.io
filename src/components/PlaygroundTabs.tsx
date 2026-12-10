@@ -10,6 +10,9 @@ import { cn } from '@utils/cn.utils';
 import { useEffect, useRef } from 'react';
 import './playground-tabs.css';
 
+const TOUCH_DRAG_THRESHOLD = 8;
+const TOUCH_DRAG_CLASS = 'playground-tabs-touch-drag';
+
 /**
  * Moves focus to a rendered tab button after keyboard-driven selection changes.
  */
@@ -72,6 +75,49 @@ export const PlaygroundTabs = ({
       return;
     }
 
+    let touchOrigin: Touch | undefined;
+    let touchAxis: 'horizontal' | 'vertical' | undefined;
+    let previousTouchX = 0;
+
+    const handleTouchStart = (event: TouchEvent): void => {
+      touchOrigin =
+        event.touches.length === 1 && tabList.scrollWidth > tabList.clientWidth
+          ? event.touches[0]
+          : undefined;
+      touchAxis = undefined;
+      previousTouchX = touchOrigin?.clientX ?? 0;
+    };
+
+    const handleTouchMove = (event: TouchEvent): void => {
+      const touch = event.touches[0];
+
+      if (
+        !event.cancelable ||
+        event.touches.length !== 1 ||
+        touchOrigin === undefined ||
+        touch === undefined
+      ) {
+        return;
+      }
+
+      const deltaX = touch.clientX - touchOrigin.clientX;
+      const deltaY = touch.clientY - touchOrigin.clientY;
+
+      if (touchAxis === undefined) {
+        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < TOUCH_DRAG_THRESHOLD) {
+          return;
+        }
+
+        touchAxis = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+      }
+
+      if (touchAxis === 'horizontal') {
+        event.preventDefault();
+        tabList.scrollLeft += previousTouchX - touch.clientX;
+        previousTouchX = touch.clientX;
+      }
+    };
+
     const handleWheel = (event: WheelEvent): void => {
       if (event.ctrlKey || event.deltaY === 0 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
         return;
@@ -110,9 +156,16 @@ export const PlaygroundTabs = ({
       tabList.scrollLeft = nextScrollOffset;
     };
 
+    tabList.addEventListener('touchstart', handleTouchStart, { passive: true });
+    tabList.addEventListener('touchmove', handleTouchMove, { passive: false });
     tabList.addEventListener('wheel', handleWheel, { passive: false });
+    // Keep native panning available until the touch listeners are attached.
+    tabList.classList.add(TOUCH_DRAG_CLASS);
 
     return () => {
+      tabList.classList.remove(TOUCH_DRAG_CLASS);
+      tabList.removeEventListener('touchstart', handleTouchStart);
+      tabList.removeEventListener('touchmove', handleTouchMove);
       tabList.removeEventListener('wheel', handleWheel);
     };
   }, []);

@@ -4,7 +4,10 @@ import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PlaygroundTabs } from './PlaygroundTabs';
-import type { DispatchPlaygroundTabsWheelInputType } from './playground-tabs-test.type';
+import type {
+  DispatchPlaygroundTabsTouchInputType,
+  DispatchPlaygroundTabsWheelInputType,
+} from './playground-tabs-test.type';
 
 const items = [
   { id: 'one', label: 'One' },
@@ -41,6 +44,13 @@ const dispatchWheel = ({
     tabList.dispatchEvent(event);
   });
 
+  return event;
+};
+
+const dispatchTouch = ({ tabList, type, touches }: DispatchPlaygroundTabsTouchInputType): Event => {
+  const event = new Event(type, { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'touches', { value: touches });
+  tabList.dispatchEvent(event);
   return event;
 };
 
@@ -145,6 +155,76 @@ describe('PlaygroundTabs', () => {
 
     expect(tabList.scrollLeft).toBe(40);
     expect(event.defaultPrevented).toBe(true);
+  });
+
+  it.each([
+    { direction: 'ltr', endX: 50, scrollLeft: 50 },
+    { direction: 'rtl', endX: 150, scrollLeft: -50 },
+  ])('drags the tab strip horizontally in $direction', ({ direction, endX, scrollLeft }) => {
+    const tabList = getTabList(renderHarness());
+    tabList.dir = direction;
+    dispatchTouch({ tabList, type: 'touchstart', touches: [{ clientX: 100, clientY: 100 }] });
+    const event = dispatchTouch({
+      tabList,
+      type: 'touchmove',
+      touches: [{ clientX: endX, clientY: 106 }],
+    });
+
+    expect(tabList.scrollLeft).toBe(scrollLeft);
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('lets the browser handle vertical drags and multi-touch gestures', () => {
+    const tabList = getTabList(renderHarness());
+    const origin = { clientX: 100, clientY: 100 };
+    dispatchTouch({ tabList, type: 'touchstart', touches: [origin] });
+
+    const verticalMove = dispatchTouch({
+      tabList,
+      type: 'touchmove',
+      touches: [{ clientX: 98, clientY: 130 }],
+    });
+    const diagonalMove = dispatchTouch({
+      tabList,
+      type: 'touchmove',
+      touches: [{ clientX: 45, clientY: 134 }],
+    });
+    dispatchTouch({
+      tabList,
+      type: 'touchstart',
+      touches: [origin, { clientX: 120, clientY: 100 }],
+    });
+    const pinch = dispatchTouch({
+      tabList,
+      type: 'touchmove',
+      touches: [
+        { clientX: 60, clientY: 100 },
+        { clientX: 160, clientY: 100 },
+      ],
+    });
+
+    expect(tabList.scrollLeft).toBe(0);
+    expect(verticalMove.defaultPrevented).toBe(false);
+    expect(diagonalMove.defaultPrevented).toBe(false);
+    expect(pinch.defaultPrevented).toBe(false);
+  });
+
+  it('reverses direction immediately after a touch drag hits an edge', () => {
+    const tabList = getTabList(renderHarness());
+    let offset = 190;
+    Object.defineProperty(tabList, 'scrollLeft', {
+      get: () => offset,
+      set: (next: number) => {
+        offset = Math.min(200, next);
+      },
+    });
+
+    dispatchTouch({ tabList, type: 'touchstart', touches: [{ clientX: 100, clientY: 100 }] });
+    dispatchTouch({ tabList, type: 'touchmove', touches: [{ clientX: 70, clientY: 100 }] });
+    expect(tabList.scrollLeft).toBe(200);
+
+    dispatchTouch({ tabList, type: 'touchmove', touches: [{ clientX: 85, clientY: 100 }] });
+    expect(tabList.scrollLeft).toBe(185);
   });
 
   it.each([
