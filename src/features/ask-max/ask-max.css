@@ -25,6 +25,19 @@
   padding-block-end: calc(4rem + env(safe-area-inset-bottom));
 }
 
+.ask-max-surface {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  inline-size: 100%;
+  inset: auto;
+  margin: 0;
+  max-inline-size: none;
+  overflow: visible;
+  padding: 0;
+  position: relative;
+}
+
 .ask-max-composer,
 .ask-max-panel {
   background: var(--background);
@@ -66,13 +79,18 @@
 
 .ask-max-panel {
   border-radius: 1rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   inset-block-end: calc(100% + 0.5rem);
   inset-inline: 0;
   max-block-size: min(28rem, max(5rem, calc(100dvh - var(--ask-max-bottom) - 4.5rem)));
-  overflow: auto;
+  overflow: hidden;
   overflow-wrap: anywhere;
-  overscroll-behavior: contain;
   position: absolute;
+}
+
+.ask-max-panel[hidden] {
+  display: none;
 }
 
 .ask-max-panel-header {
@@ -82,11 +100,76 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  inset-block-start: 0;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  position: sticky;
-  z-index: 1;
+}
+
+.ask-max-panel-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.ask-max-transcript {
+  --ask-max-scroll-thumb: color-mix(in srgb, var(--muted-foreground) 58%, transparent);
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ask-max-scroll-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+.ask-max-transcript::-webkit-scrollbar {
+  inline-size: 0.5rem;
+}
+
+.ask-max-transcript::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ask-max-transcript::-webkit-scrollbar-thumb {
+  background: var(--ask-max-scroll-thumb);
+  border-radius: 9999px;
+}
+
+.ask-max-transcript:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+html:has(.ask-max-surface:modal) {
+  overflow: hidden;
+}
+
+.ask-max-surface[data-full-page='true'] {
+  align-items: center;
+  background: var(--background);
+  block-size: calc(100dvh - var(--ask-max-keyboard-offset, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  inset: 0;
+  max-block-size: none;
+  overflow: hidden;
+  padding-block: env(safe-area-inset-top) max(env(safe-area-inset-bottom), 0.75rem);
+  padding-inline: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: fixed;
+}
+
+.ask-max-surface[data-full-page='true'] .ask-max-panel {
+  border: 0;
+  box-shadow: none;
+  flex: 1;
+  inline-size: min(100%, 48rem);
+  max-block-size: none;
+  min-block-size: 0;
+  order: -1;
+  position: static;
+}
+
+.ask-max-surface[data-full-page='true'] .ask-max-composer {
+  flex: none;
+  inline-size: min(100%, 48rem);
 }
 
 .ask-max-turn + .ask-max-turn {

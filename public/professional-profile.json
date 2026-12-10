@@ -79,7 +79,7 @@
     {
       "@type": "CreativeWork",
       "name": "Faster fintech partner onboarding",
-      "description": "Built a configurable Node.js and TypeScript orchestration layer that reduced partner onboarding from approximately eight weeks to two weeks."
+      "description": "Built a Node.js and TypeScript orchestration layer that let fintech partners enable the workflows they needed through configuration. It reduced partner onboarding from approximately eight weeks to two weeks."
     },
     {
       "@type": "CreativeWork",
@@ -90,6 +90,11 @@
       "@type": "CreativeWork",
       "name": "Shopify storefront and merchant tooling",
       "description": "Co-founded a Shopify SaaS product and built a React and TypeScript widget editor with live previews and undo/redo. Used Web Components and Shadow DOM in storefront tooling to isolate merchant widgets and support theme customisation."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Merchant discovery and feature development",
+      "description": "Worked directly with Shopify merchants to understand how they used volume discounts and bundle builders. Turned their feedback into store-specific settings and reusable product features, including changes to how volume discounts appeared on storefronts."
     },
     {
       "@type": "CreativeWork",

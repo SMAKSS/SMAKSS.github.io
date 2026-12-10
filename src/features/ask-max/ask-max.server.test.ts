@@ -26,7 +26,7 @@ describe('Ask about Max endpoint', () => {
             message: {
               content: JSON.stringify({
                 answer: 'It converts between English, Persian and Arabic digits.',
-                sourceIds: ['numbers-project', 'numbers-project'],
+                sourceIds: ['numbers-project', 'https://github.com/SMAKSS/convert-numbers'],
                 url: 'https://untrusted.example',
               }),
             },
@@ -53,6 +53,43 @@ describe('Ask about Max endpoint', () => {
     });
   });
 
+  it('guides recruiter questions toward a sourced role-fit answer and interview follow-up', async () => {
+    const answer =
+      'I’d shortlist Max for a role that owns products end to end. He cut fintech partner onboarding from about eight weeks to two. Ask him what he changed first and how he measured the improvement.';
+    const runModel = vi.fn((_model: string, input: AskMaxModelInputType) => {
+      const [instructions, visitor] = input.messages;
+      expect(instructions?.content).toContain('I would shortlist Max if you need');
+      expect(instructions?.content).toContain('one interview question about a cited result');
+      expect(instructions?.content).toContain('If a required skill is undocumented');
+      expect(visitor).toEqual({
+        role: 'user',
+        content: 'Site language: English\nQuestion: Should we hire him?',
+      });
+      return Promise.resolve({
+        response: { answer, sourceIds: ['https://smakss.com/professional-profile.json'] },
+      });
+    });
+
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: 'Should we hire him?' })),
+      reserve: vi.fn().mockResolvedValue(0),
+      runModel,
+    });
+
+    expect(runModel).toHaveBeenCalledOnce();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      status: 'answered',
+      answer,
+      citations: [
+        {
+          title: 'Max Kazemi · Professional profile',
+          url: 'https://smakss.com/professional-profile.json',
+        },
+      ],
+    });
+  });
+
   it('keeps a maximum-length multibyte question within the prompt budget', async () => {
     const input = '界'.repeat(ASK_MAX_QUESTION_LIMIT);
     const runModel = vi.fn().mockResolvedValue({ response: { answer: null, sourceIds: [] } });
@@ -64,6 +101,69 @@ describe('Ask about Max endpoint', () => {
 
     expect(response.status).toBe(200);
     expect(runModel).toHaveBeenCalledOnce();
+  });
+
+  it('returns a useful set of public links for a general request without using quota', async () => {
+    const reserve = vi.fn();
+    const runModel = vi.fn();
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: 'can you give me links?' })),
+      reserve,
+      runModel,
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      status: 'answered',
+      answer: expect.stringContaining('[About Max](https://smakss.com/about)') as unknown,
+    });
+    expect(reserve).not.toHaveBeenCalled();
+    expect(runModel).not.toHaveBeenCalled();
+  });
+
+  it('uses verified recent sources for a link follow-up', async () => {
+    const url = 'https://github.com/SMAKSS/convert-numbers';
+    const reserve = vi.fn();
+    const response = await handleAskMaxRequest({
+      request: question(
+        JSON.stringify({
+          question: 'Could you share the links?',
+          previousSources: [url, 'https://untrusted.example'],
+        }),
+      ),
+      reserve,
+      runModel: vi.fn(),
+    });
+
+    expect(await response.json()).toEqual({
+      status: 'answered',
+      answer: 'Here are the links.\n\n• [Convert Numbers · GitHub](' + url + ')',
+      citations: [{ title: 'Convert Numbers · GitHub', url }],
+    });
+    expect(reserve).not.toHaveBeenCalled();
+  });
+
+  it('includes curated URLs mentioned in the answer even when omitted from the source IDs', async () => {
+    const url = 'https://github.com/SMAKSS/convert-numbers';
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: 'Where is the Convert Numbers repository?' })),
+      reserve: vi.fn().mockResolvedValue(0),
+      runModel: vi.fn().mockResolvedValue({
+        response: { answer: 'It is available at ' + url + '.', sourceIds: ['profile'] },
+      }),
+    });
+
+    expect(await response.json()).toEqual({
+      status: 'answered',
+      answer: 'It is available at ' + url + '.',
+      citations: [
+        {
+          title: 'Max Kazemi · Professional profile',
+          url: 'https://smakss.com/professional-profile.json',
+        },
+        { title: 'Convert Numbers · GitHub', url },
+      ],
+    });
   });
 
   it('keeps the daily cap ahead of any inference and exposes the reset wait', async () => {
@@ -110,6 +210,11 @@ describe('Ask about Max endpoint', () => {
   it.each([
     [{ response: { answer: null, sourceIds: [] } }, 200, 'noAnswer'],
     [{ response: { answer: 'Unsupported answer', sourceIds: ['made-up'] } }, 503, 'unavailable'],
+    [
+      { response: { answer: 'Unsupported answer', sourceIds: ['https://untrusted.example'] } },
+      503,
+      'unavailable',
+    ],
     [{ response: 'invalid output' }, 503, 'unavailable'],
   ])('handles missing evidence or invalid output %#', async (output, status, expected) => {
     const response = await handleAskMaxRequest({

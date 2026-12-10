@@ -19,3 +19,12 @@ export type AskMaxRequestInputType = {
     input: AskMaxModelInputType,
   ) => Promise<unknown>;
 };
+
+/**
+ * Inputs for replying to a general request for links without a model call.
+ */
+export type AskMaxLinkRequestType = {
+  question: string;
+  language: 'en' | 'fa';
+  previousSources: unknown;
+};

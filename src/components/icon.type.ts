@@ -51,3 +51,8 @@ export type ChevronIconPropsType = {
   direction?: 'up' | 'down';
   className?: string;
 };
+
+/**
+ * Selects the enter or exit glyph for the full-page view.
+ */
+export type FullPageIconPropsType = { exit: boolean };
