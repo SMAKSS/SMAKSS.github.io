@@ -1,3 +1,4 @@
+// cspell:words SMAKSS kwargs
 import { describe, expect, it, vi } from 'vitest';
 import type { AskMaxModelInputType } from './ask-max-server.type';
 import { ASK_MAX_QUESTION_LIMIT } from './ask-max.constants';
@@ -15,6 +16,7 @@ describe('Ask about Max endpoint', () => {
     const reserve = vi.fn().mockResolvedValue(0);
     const runModel = vi.fn((_model: string, input: AskMaxModelInputType) => {
       expect(reserve).toHaveBeenCalledOnce();
+      expect(input.messages[0]?.content).toContain('https://github.com/SMAKSS/convert-numbers');
       expect(input.messages[1]?.content).toContain('Question: What is Convert Numbers?');
       expect(input.max_completion_tokens).toBe(250);
       expect(input.chat_template_kwargs.enable_thinking).toBe(false);
@@ -49,6 +51,19 @@ describe('Ask about Max endpoint', () => {
         { title: 'Convert Numbers · GitHub', url: 'https://github.com/SMAKSS/convert-numbers' },
       ],
     });
+  });
+
+  it('keeps a maximum-length multibyte question within the prompt budget', async () => {
+    const input = '界'.repeat(ASK_MAX_QUESTION_LIMIT);
+    const runModel = vi.fn().mockResolvedValue({ response: { answer: null, sourceIds: [] } });
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: input, language: 'fa' })),
+      reserve: vi.fn().mockResolvedValue(0),
+      runModel,
+    });
+
+    expect(response.status).toBe(200);
+    expect(runModel).toHaveBeenCalledOnce();
   });
 
   it('keeps the daily cap ahead of any inference and exposes the reset wait', async () => {

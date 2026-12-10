@@ -4,7 +4,7 @@ import { DEFAULT_LANGUAGE } from '@constants/language.constants';
 import { WEBSITE_SCHEMA } from '@constants/site-seo.constants';
 import { HomePage } from '@features/home/HomePage';
 import { fetchCommunityContributionFeeds } from '@features/home/home-community-contribution.server';
-import homeRouteStylesheet from '@features/home/home.route.css?url';
+import '@features/home/home.route.css';
 import { i18n } from '@i18n/index';
 import { createRouteMeta } from '@utils/route-meta.utils';
 import type { LoaderFunctionArgs, MetaFunction } from 'react-router';
@@ -23,13 +23,6 @@ export const meta: MetaFunction<unknown, { root: typeof rootLoader }> = ({ match
     }),
     { 'script:ld+json': WEBSITE_SCHEMA },
   ];
-};
-
-/**
- * Registers route-scoped assets for the home page.
- */
-export const links = () => {
-  return [{ href: homeRouteStylesheet, rel: 'stylesheet' }];
 };
 
 export const loader = ({ request }: LoaderFunctionArgs) => {

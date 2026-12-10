@@ -1,6 +1,6 @@
 import type { PreferencesType, RootLayoutPropsType, RootRoutePropsType } from '@/root.type';
 import { resolveRequestPreferences, serializeCookie } from '@/root.utils';
-import stylesheet from '@/styles/globals.css?url';
+import '@/styles/globals.css';
 import { AppLayout } from '@app/layout/AppLayout';
 import { GtmNoScript, GtmScript } from '@components/Gtm';
 import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY } from '@constants/language.constants';
@@ -122,7 +122,6 @@ export const headers = () => {
  */
 export const links = () => {
   return [
-    { href: stylesheet, rel: 'stylesheet' },
     { href: '/professional-profile.json', rel: 'describedby', type: 'application/ld+json' },
     { href: '/site.webmanifest', rel: 'manifest' },
     { href: '/favicon.ico', rel: 'icon' },

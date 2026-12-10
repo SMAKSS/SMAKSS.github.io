@@ -7,6 +7,10 @@ export type ToolPlaygroundItemType = {
    */
   description: string;
   /**
+   * Weekly downloads reported by npm, if available.
+   */
+  weeklyDownloads: number | null;
+  /**
    * Package keyword list.
    */
   keywords: string[];
@@ -139,6 +143,10 @@ export type NpmToolSearchPackageApiType = {
  * npm search object payload.
  */
 export type NpmToolSearchObjectApiType = {
+  /**
+   * Optional statistics returned alongside the package metadata.
+   */
+  downloads?: { weekly?: number };
   /**
    * Package metadata payload.
    */

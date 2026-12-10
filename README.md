@@ -24,13 +24,19 @@ To build and run the site in the local Cloudflare Worker runtime, use `pnpm cf:d
 - `/` — Homepage with an interactive software architecture illustration and community contribution carousel.
 - `/about` — Engineering background and project notes.
 - `/playground` — Small interactive games.
-- `/tools` — Published npm packages with available live sandbox previews.
+- `/tools` — Published npm packages with weekly download counts, npm links, and live sandbox previews where available.
 
 The site supports English and Persian, including right-to-left layout, and light and dark themes. Language and theme preferences are stored as site preferences. Reduced-motion preferences are respected by animated sections.
 
 ## Ask about Max
 
-The site-wide Ask about Max composer answers questions from [curated public sources](src/features/ask-max/ask-max-sources.server.ts). Update those summaries when the source material changes. The Worker uses Workers AI and a SQLite-backed Durable Object to allow up to 100 model attempts across the site each day, resetting at midnight UTC. Only the budget counter is stored by the feature. Local model calls require an authenticated Cloudflare session.
+The site-wide Ask about Max composer answers questions from [curated public sources](src/features/ask-max/ask-max-sources.server.ts). Update those summaries when the source material changes. URLs in a reply become clickable when they match a verified citation. The **Sources & details** disclosure lists the citations.
+
+The browser saves up to 20 completed exchanges and their citations in local storage when available. Visitors can remove them with **Clear history**. The Worker stores the site-wide budget counter in a SQLite-backed Durable Object and allows up to 100 Workers AI attempts per day, resetting at midnight UTC. Local model calls require an authenticated Cloudflare session.
+
+## npm package details
+
+The [Tools loader](src/features/tools/tools-playground.server.ts) uses npm registry search results for package metadata, links, and weekly downloads. The page omits the count when npm doesn’t supply it. The React Scroll Direction summary is maintained in the [English](src/i18n/locales/en.json) and [Persian](src/i18n/locales/fa.json) locale files because npm’s description ends mid-sentence.
 
 ## Public profile and crawler settings
 
@@ -58,3 +64,4 @@ Most component and layout styling uses Tailwind utility classes. Keep page-speci
 - `pnpm typecheck` — Generate route types and run TypeScript checks.
 - `pnpm test` — Run the Vitest suite.
 - `pnpm build` — Create the production build.
+- `pnpm check` — Run lint, type checking, and the production build.
