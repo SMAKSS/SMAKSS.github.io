@@ -18,14 +18,16 @@ export const AskMax = () => {
   const [question, setQuestion] = useState('');
   const [pendingQuestion, setPendingQuestion] = useState<AskMaxQuestionType | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [fullPage, setFullPage] = useState(false);
   const { appendTurn, clearHistory, history } = useAskMaxHistory();
   const dockRef = useAskMaxDock();
   const actionRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const trimmedQuestion = question.trim();
   const hasDraft = trimmedQuestion.length > 0;
 
   useEffect(() => {
-    if (!expanded) {
+    if (!expanded || fullPage) {
       return;
     }
 
@@ -49,7 +51,30 @@ export const AskMax = () => {
       document.removeEventListener('click', closeOutside);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [dockRef, expanded]);
+  }, [dockRef, expanded, fullPage]);
+
+  const toggleFullPage = () => {
+    const dialog = dialogRef.current;
+    if (dialog === null) {
+      return;
+    }
+
+    dialog.close();
+    if (fullPage) {
+      dialog.show();
+    } else {
+      dialog.showModal();
+    }
+    setFullPage(!fullPage);
+    dialog.querySelector<HTMLButtonElement>('.ask-max-full-page-toggle')?.focus();
+  };
+
+  const togglePanel = () => {
+    if (fullPage) {
+      toggleFullPage();
+    }
+    setExpanded((open) => !open);
+  };
 
   const ask = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -64,10 +89,17 @@ export const AskMax = () => {
 
     let result: AskMaxResultType;
     try {
+      const latest = history.filter(({ result }) => result.status === 'answered').at(-1)?.result;
+      const previousSources =
+        latest?.status === 'answered' ? latest.citations.map(({ url }) => url) : [];
       const response = await fetch('/api/ask-max', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: trimmedQuestion, language: currentLanguage }),
+        body: JSON.stringify({
+          question: trimmedQuestion,
+          language: currentLanguage,
+          previousSources,
+        }),
       });
       result = (await response.json()) as AskMaxResultType;
     } catch {
@@ -83,46 +115,63 @@ export const AskMax = () => {
 
   return (
     <aside aria-label={t('askMax.title')} className="ask-max-dock" ref={dockRef}>
-      <form className="ask-max-composer" onSubmit={ask}>
-        <label className="sr-only" htmlFor="ask-max-question">
-          {t('askMax.title')}
-        </label>
-        <Input
-          autoComplete="off"
-          className="ask-max-question"
-          enterKeyHint="send"
-          id="ask-max-question"
-          maxLength={ASK_MAX_QUESTION_LIMIT}
-          name="question"
-          onChange={(event) => setQuestion(event.currentTarget.value)}
-          placeholder={placeholder}
-          readOnly={pendingQuestion !== null}
-          type="text"
-          value={question}
-        />
-        <Button
-          aria-controls="ask-max-panel"
-          aria-expanded={hasDraft ? undefined : expanded}
-          aria-label={hasDraft ? undefined : toggleLabel}
-          className="ask-max-action"
-          onClick={hasDraft ? undefined : () => setExpanded((open) => !open)}
-          ref={actionRef}
-          size="none"
-          type={hasDraft ? 'submit' : 'button'}
-          variant={hasDraft ? 'primary' : 'icon'}
-        >
-          {hasDraft ? t('askMax.submit') : <ChevronIcon direction={chevronDirection} />}
-        </Button>
-      </form>
-      <AskMaxThread
-        expanded={expanded}
-        history={history}
-        onClearHistory={() => {
-          clearHistory();
-          actionRef.current?.focus();
+      <dialog
+        aria-label={fullPage ? t('askMax.title') : undefined}
+        className="ask-max-surface"
+        data-full-page={fullPage}
+        onCancel={(event) => {
+          event.preventDefault();
+          if (fullPage) {
+            toggleFullPage();
+          }
         }}
-        pendingQuestion={pendingQuestion}
-      />
+        open
+        ref={dialogRef}
+        role={fullPage ? undefined : 'presentation'}
+      >
+        <form className="ask-max-composer" onSubmit={ask}>
+          <label className="sr-only" htmlFor="ask-max-question">
+            {t('askMax.title')}
+          </label>
+          <Input
+            autoComplete="off"
+            className="ask-max-question"
+            enterKeyHint="send"
+            id="ask-max-question"
+            maxLength={ASK_MAX_QUESTION_LIMIT}
+            name="question"
+            onChange={(event) => setQuestion(event.currentTarget.value)}
+            placeholder={placeholder}
+            readOnly={pendingQuestion !== null}
+            type="text"
+            value={question}
+          />
+          <Button
+            aria-controls="ask-max-panel"
+            aria-expanded={hasDraft ? undefined : expanded}
+            aria-label={hasDraft ? undefined : toggleLabel}
+            className="ask-max-action"
+            onClick={hasDraft ? undefined : togglePanel}
+            ref={actionRef}
+            size="none"
+            type={hasDraft ? 'submit' : 'button'}
+            variant={hasDraft ? 'primary' : 'icon'}
+          >
+            {hasDraft ? t('askMax.submit') : <ChevronIcon direction={chevronDirection} />}
+          </Button>
+        </form>
+        <AskMaxThread
+          expanded={expanded}
+          fullPage={fullPage}
+          history={history}
+          onClearHistory={() => {
+            clearHistory();
+            actionRef.current?.focus();
+          }}
+          onToggleFullPage={toggleFullPage}
+          pendingQuestion={pendingQuestion}
+        />
+      </dialog>
     </aside>
   );
 };

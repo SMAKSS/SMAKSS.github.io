@@ -169,7 +169,7 @@ describe('floating Ask about Max composer', () => {
     const links = Array.from(reply?.querySelectorAll('a') ?? []);
     expect(links.map((link) => [link.textContent, link.href])).toEqual([
       ['project on GitHub', url],
-      [url, url],
+      ['React Scroll Direction', url],
     ]);
     expect(reply?.textContent).toContain(`See ${otherUrl}.`);
     expect(reply?.textContent).toContain('[Invalid](javascript:alert(1))');

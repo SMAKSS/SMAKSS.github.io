@@ -1,6 +1,7 @@
 import type {
   ArrowIconPropsType,
   ChevronIconPropsType,
+  FullPageIconPropsType,
   MobileMenuIconPropsType,
   SocialIconPropsType,
   ThemeToggleIconPropsType,
@@ -154,5 +155,23 @@ export const ChevronIcon = ({ direction = 'down', className = 'size-4' }: Chevro
       strokeLinejoin="round"
       strokeWidth="1.75"
     />
+  </svg>
+);
+
+/**
+ * Uses diagonal corner marks to enter or exit full view.
+ */
+export const FullPageIcon = ({ exit }: FullPageIconPropsType) => (
+  <svg
+    aria-hidden="true"
+    className="size-3"
+    fill="none"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="1.75"
+    viewBox="0 0 24 24"
+  >
+    <path d={exit ? 'M20 10h-6V4M4 14h6v6' : 'M14 4h6v6M10 20H4v-6'} />
   </svg>
 );

@@ -16,6 +16,16 @@ export type AskMaxAnswerType = {
 };
 
 /**
+ * An inline URL and its position in a plain-text or Markdown answer.
+ */
+export type AskMaxInlineLinkType = {
+  start: number;
+  end: number;
+  label?: string;
+  url: string;
+};
+
+/**
  * Visitor-facing result of one submitted question.
  */
 export type AskMaxResultType =
@@ -54,7 +64,9 @@ export type AskMaxExchangePropsType = { question: string; result: AskMaxResultTy
  */
 export type AskMaxThreadPropsType = {
   expanded: boolean;
+  fullPage: boolean;
   history: AskMaxTurnType[];
   pendingQuestion: AskMaxQuestionType | null;
   onClearHistory: () => void;
+  onToggleFullPage: () => void;
 };

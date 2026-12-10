@@ -1,4 +1,5 @@
 import { Button } from '@components/Button';
+import { FullPageIcon } from '@components/Icon';
 import { Text } from '@components/Text';
 import { useAppTranslation } from '@i18n/use-app-translation.hook';
 import { useEffect, useRef } from 'react';
@@ -12,20 +13,22 @@ import type { AskMaxThreadPropsType } from './ask-max.type';
  */
 export const AskMaxThread = ({
   expanded,
+  fullPage,
   history,
   pendingQuestion,
   onClearHistory,
+  onToggleFullPage,
 }: AskMaxThreadPropsType) => {
   const { t } = useAppTranslation();
-  const panelRef = useRef<HTMLElement>(null);
+  const transcriptRef = useRef<HTMLDivElement>(null);
   const thread = pendingQuestion ? [...history, { ...pendingQuestion, result: null }] : history;
 
   useEffect(() => {
-    const panel = panelRef.current;
-    if (expanded && panel !== null) {
-      panel.scrollTop = panel.scrollHeight;
+    const transcript = transcriptRef.current;
+    if (expanded && transcript !== null) {
+      transcript.scrollTop = transcript.scrollHeight;
     }
-  }, [expanded, history, pendingQuestion]);
+  }, [expanded, fullPage, history, pendingQuestion]);
 
   return (
     <section
@@ -33,35 +36,54 @@ export const AskMaxThread = ({
       className="ask-max-panel"
       hidden={!expanded}
       id="ask-max-panel"
-      ref={panelRef}
     >
       <header className="ask-max-panel-header">
         <Text as="h2" className="text-base" id="ask-max-title" weight="semibold">
           {t('askMax.title')}
         </Text>
-        {history.length > 0 ? (
+        <div className="ask-max-panel-actions">
+          {history.length > 0 ? (
+            <Button
+              disabled={pendingQuestion !== null}
+              onClick={onClearHistory}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {t('askMax.clearHistory')}
+            </Button>
+          ) : null}
           <Button
-            disabled={pendingQuestion !== null}
-            onClick={onClearHistory}
-            size="sm"
+            aria-label={t(fullPage ? 'askMax.exitFullPage' : 'askMax.fullPage')}
+            className="ask-max-full-page-toggle size-9"
+            onClick={onToggleFullPage}
+            size="none"
             type="button"
-            variant="outline"
+            variant="icon"
           >
-            {t('askMax.clearHistory')}
+            <FullPageIcon exit={fullPage} />
           </Button>
-        ) : null}
+        </div>
       </header>
-      {thread.map(({ id, question, result }) => (
-        <AskMaxExchange key={id} question={question} result={result} />
-      ))}
-      {thread.length === 0 ? (
-        <>
-          <div className="ask-max-exchange">
-            <AskMaxReply pending={false} result={null} />
-          </div>
-          <AskMaxDetails />
-        </>
-      ) : null}
+      <div
+        aria-label={t('askMax.conversation')}
+        className="ask-max-transcript"
+        ref={transcriptRef}
+        role="region"
+        tabIndex={0}
+      >
+        {thread.map(({ id, question, result }) => (
+          <AskMaxExchange key={id} question={question} result={result} />
+        ))}
+        {thread.length === 0 ? (
+          <>
+            <div className="ask-max-exchange">
+              <AskMaxReply pending={false} result={null} />
+            </div>
+            <AskMaxDetails />
+          </>
+        ) : null}
+      </div>
     </section>
   );
 };
