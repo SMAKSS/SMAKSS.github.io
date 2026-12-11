@@ -83,7 +83,7 @@ export const AppHeader = ({
   const navLabelClassName =
     'pointer-events-none absolute left-1/2 -top-7 -translate-x-1/2 whitespace-nowrap rounded-full border border-(--card-border) bg-(--card-bg) px-2 py-0.5 text-[11px] font-medium tracking-wide text-(--foreground) shadow-sm transition duration-300';
   const navPillClassName =
-    'h-2.5 w-24 rounded-full border border-(--card-border) transition md:w-28';
+    'site-nav-marker h-2.5 w-24 rounded-full border border-(--card-border) transition md:w-28';
   const mobileMenuLabel = isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu');
 
   return (
@@ -109,7 +109,7 @@ export const AppHeader = ({
             return (
               <NavLink
                 aria-label={label}
-                className="group relative inline-flex shrink-0 items-center"
+                className="site-nav-link group relative inline-flex shrink-0 items-center"
                 end={item.end}
                 key={item.key}
                 prefetch="intent"
@@ -157,7 +157,7 @@ export const AppHeader = ({
               aria-controls="mobile-primary-navigation"
               aria-expanded={isMobileMenuOpen}
               aria-label={mobileMenuLabel}
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-(--card-border) bg-(--card-bg) px-3 text-xs font-medium text-(--foreground) shadow-sm md:hidden"
+              className="button-icon inline-flex h-9 items-center gap-2 rounded-full border border-(--card-border) bg-(--card-bg) px-3 text-xs font-medium text-(--foreground) shadow-sm md:hidden"
               onClick={() => {
                 setIsMobileMenuOpen((currentValue) => !currentValue);
               }}
@@ -227,7 +227,7 @@ export const AppHeader = ({
                     {({ isActive }) => (
                       <Box
                         className={cn(
-                          'flex items-center justify-between border-b border-(--card-border)/70 py-3 text-sm transition last:border-b-0',
+                          'site-mobile-nav-row flex items-center justify-between border-b border-(--card-border)/70 py-3 text-sm transition last:border-b-0',
                           isActive ? 'text-(--foreground)' : 'text-(--muted-foreground)',
                         )}
                       >

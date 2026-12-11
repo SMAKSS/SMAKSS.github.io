@@ -204,7 +204,7 @@ html:has(.ask-max-surface:modal) {
 
 .ask-max-answer-link {
   --ask-max-link: #2458a6;
-  --ask-max-link-hover: #193f79;
+  --ask-max-link-hover: var(--action-hover-color);
   color: var(--ask-max-link);
   text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
   text-decoration-thickness: 0.08em;
@@ -246,6 +246,13 @@ html:has(.ask-max-surface:modal) {
 .ask-max-details-toggle:hover,
 .ask-max-details[open] .ask-max-details-toggle {
   color: var(--foreground);
+}
+
+@media (hover: hover) {
+  :root:not([data-theme='dark']) .ask-max-details-toggle:hover {
+    background-color: var(--action-hover-fill);
+    color: var(--action-hover-color);
+  }
 }
 
 .ask-max-details-toggle:focus-visible {

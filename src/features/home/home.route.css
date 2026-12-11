@@ -90,8 +90,8 @@ html[dir='rtl'] .home-slider-card {
 }
 
 .home-slider-title-link:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--action-hover-color, var(--accent));
+  text-decoration-color: currentColor;
 }
 
 .home-slider-illustration {
@@ -407,8 +407,17 @@ html[dir='rtl'] .home-slider-feed-list {
   padding-top: 0;
 }
 .home-explore-link:hover {
-  color: var(--accent);
+  color: var(--action-hover-color, var(--accent));
 }
+
+@media (hover: hover) {
+  :root:not([data-theme='dark']) .home-explore-link:hover .home-explore-name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
+  }
+}
+
 .home-explore-link svg {
   flex: none;
 }

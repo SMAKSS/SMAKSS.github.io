@@ -11,3 +11,10 @@
 .playground-tabs-scroll::-webkit-scrollbar {
   display: none;
 }
+
+@media (hover: hover) {
+  :root:not([data-theme='dark']) .playground-tabs-scroll [role='tab'][aria-selected='false']:hover {
+    background-color: var(--action-hover-fill);
+    color: var(--action-hover-color);
+  }
+}

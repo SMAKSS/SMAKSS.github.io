@@ -40,8 +40,14 @@
 }
 .about-contents a:hover,
 .about-contents a:focus-visible {
-  color: var(--foreground);
+  color: var(--action-hover-color, var(--foreground));
   text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  :root:not([data-theme='dark']) .about-contents-label:hover {
+    color: var(--action-hover-color);
+  }
 }
 .about-contents-label::-webkit-details-marker {
   display: none;

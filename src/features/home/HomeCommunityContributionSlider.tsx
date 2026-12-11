@@ -358,7 +358,7 @@ export const HomeCommunityContributionSlider = ({
       <Box className="home-slider-controls">
         <Button
           aria-label={t('hero.slider.previous')}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--card-border) bg-(--background)/55 text-sm transition hover:border-(--accent) hover:text-(--accent)"
+          className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--card-border) bg-(--background)/55 text-sm transition hover:border-(--accent) hover:text-(--accent)"
           disabled={!hasMultipleSlides}
           onClick={isRtl ? moveToNextSlide : moveToPreviousSlide}
           size="none"
@@ -368,7 +368,7 @@ export const HomeCommunityContributionSlider = ({
         </Button>
         <Button
           aria-label={t('hero.slider.next')}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--card-border) bg-(--background)/55 text-sm transition hover:border-(--accent) hover:text-(--accent)"
+          className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--card-border) bg-(--background)/55 text-sm transition hover:border-(--accent) hover:text-(--accent)"
           disabled={!hasMultipleSlides}
           onClick={isRtl ? moveToPreviousSlide : moveToNextSlide}
           size="none"

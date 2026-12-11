@@ -10,9 +10,9 @@ export const BUTTON_BASE_CLASSNAME =
  * Class map by variant for the shared button component.
  */
 export const BUTTON_VARIANT_CLASSNAMES: Record<ButtonVariantType, string> = {
-  icon: 'rounded-full border-(--card-border) bg-(--picker-bg) text-(--muted-foreground) hover:text-(--foreground)',
+  icon: 'button-icon rounded-full border-(--card-border) bg-(--picker-bg) text-(--muted-foreground) hover:text-(--foreground)',
   outline:
-    'rounded-full border-(--card-border) bg-transparent font-medium text-(--foreground) hover:border-(--accent) hover:text-(--accent)',
+    'button-outline rounded-full border-(--card-border) bg-transparent font-medium text-(--foreground) hover:border-(--accent) hover:text-(--accent)',
   primary: 'button-primary',
   unstyled: '',
 };
