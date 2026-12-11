@@ -16,6 +16,14 @@
   background-color: var(--primary-button-hover);
 }
 
+@media (hover: hover) {
+  :root:not([data-theme='dark']) :is(.button-icon, .button-outline):not(:disabled):hover {
+    background-color: var(--action-hover-fill);
+    border-color: var(--action-hover-border);
+    color: var(--action-hover-color);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button-primary {
     transition: none;

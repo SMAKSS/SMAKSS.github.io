@@ -37,7 +37,7 @@ export const Text = ({
     const { href, rel, target, ...anchorRest } = rest;
     const anchorClassName = cn(
       computedClassName,
-      'focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-1 focus-visible:ring-offset-(--background)',
+      'text-link focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-1 focus-visible:ring-offset-(--background)',
     );
 
     if (href === undefined) {

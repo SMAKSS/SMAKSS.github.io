@@ -22,6 +22,12 @@
   --shape-3: rgba(24, 36, 59, 0.06);
 }
 
+:root:not([data-theme='dark']) {
+  --action-hover-color: #124392;
+  --action-hover-fill: #d8e7ff;
+  --action-hover-border: #5074af;
+}
+
 html[lang='fa'] {
   font-family: 'Vazirmatn', 'Vazir', 'IRANSansX', Tahoma, 'Segoe UI', sans-serif;
 }
@@ -139,7 +145,26 @@ button {
 }
 
 .site-footer-brand:hover {
-  color: var(--accent);
+  color: var(--action-hover-color, var(--accent));
+}
+
+@media (hover: hover) {
+  :root:not([data-theme='dark']) :is(.text-link, .site-footer-brand):hover {
+    color: var(--action-hover-color);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
+  }
+
+  :root:not([data-theme='dark']) .site-nav-link:not([aria-current='page']):hover .site-nav-marker {
+    background-color: var(--action-hover-fill);
+    border-color: var(--action-hover-border);
+  }
+
+  :root:not([data-theme='dark']) #mobile-primary-navigation a:hover .site-mobile-nav-row {
+    color: var(--action-hover-color);
+  }
 }
 
 .site-footer a:focus-visible,
