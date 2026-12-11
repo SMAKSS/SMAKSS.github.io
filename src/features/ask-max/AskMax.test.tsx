@@ -171,6 +171,11 @@ describe('floating Ask about Max composer', () => {
       ['project on GitHub', url],
       ['React Scroll Direction', url],
     ]);
+    for (const link of links) {
+      expect(link.target).toBe('_blank');
+      expect(link.relList.contains('noopener')).toBe(true);
+      expect(link.relList.contains('noreferrer')).toBe(true);
+    }
     expect(reply?.textContent).toContain(`See ${otherUrl}.`);
     expect(reply?.textContent).toContain('[Invalid](javascript:alert(1))');
     expect(container.querySelector('details')?.open).toBe(false);

@@ -84,7 +84,7 @@
     {
       "@type": "CreativeWork",
       "name": "Partner settings and support portals",
-      "description": "Built and improved React portals covering 35 partner integrations, including permissions and audit workflows. Designed shared components reused across projects and raised settings-portal test coverage from approximately 20% to 80%."
+      "description": "Worked with support and operations to build and improve React portals covering 35 partner integrations, including permissions and audit workflows. Designed shared components reused across projects and raised settings-portal test coverage from approximately 20% to 80%."
     },
     {
       "@type": "CreativeWork",
@@ -104,7 +104,7 @@
     {
       "@type": "CreativeWork",
       "name": "Cross-team frontend architecture and leadership",
-      "description": "Led a 12-person cross-functional team and onboarded and mentored two engineers. Introduced shared component and state patterns adopted by six engineers across two teams, supported by documentation, reviews and migration guidance."
+      "description": "Led a 12-person cross-functional team and onboarded and mentored two engineers. Introduced shared component and state patterns that six engineers across two teams adopted. Helped the teams adopt those patterns through design discussions, documentation, code reviews and migration guidance."
     },
     {
       "@type": "CreativeWork",
@@ -124,7 +124,7 @@
     {
       "@type": "CreativeWork",
       "name": "AI-assisted engineering and quality",
-      "description": "Built agents for documentation updates, static checks and end-to-end testing. Established peer review, testing and CI checks for AI-generated code and led an AI engineering workshop for 45 engineers."
+      "description": "Built internal agents for documentation updates, static checks and end-to-end testing. Multiple teams adopted the workflows. Established peer review, testing and CI checks for AI-generated code on his team. Led a separate AI-assisted engineering workshop for 45 engineers."
     },
     {
       "@type": "CreativeWork",

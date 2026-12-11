@@ -58,9 +58,11 @@ describe('Ask about Max endpoint', () => {
       'I’d shortlist Max for a role that owns products end to end. He cut fintech partner onboarding from about eight weeks to two. Ask him what he changed first and how he measured the improvement.';
     const runModel = vi.fn((_model: string, input: AskMaxModelInputType) => {
       const [instructions, visitor] = input.messages;
-      expect(instructions?.content).toContain('I would shortlist Max if you need');
-      expect(instructions?.content).toContain('one interview question about a cited result');
-      expect(instructions?.content).toContain('If a required skill is undocumented');
+      expect(instructions?.content).toContain('give a shortlist view');
+      expect(instructions?.content).toContain('one question about a cited result');
+      expect(instructions?.content).toContain(
+        'For specific roles, lead with relevant evidence and name gaps and closest experience',
+      );
       expect(visitor).toEqual({
         role: 'user',
         content: 'Site language: English\nQuestion: Should we hire him?',
@@ -103,6 +105,43 @@ describe('Ask about Max endpoint', () => {
     expect(runModel).toHaveBeenCalledOnce();
   });
 
+  it('pairs engineering enablement with the two-team architecture example for general Staff questions', async () => {
+    const url = 'https://smakss.com/professional-profile.json';
+    const answer =
+      'Multiple teams adopted Max’s engineering tools for docs, static checks and end-to-end tests. Six engineers across two teams also adopted the shared frontend patterns he introduced.';
+    const runModel = vi.fn((_model: string, { messages }: AskMaxModelInputType) => {
+      expect(messages[0]?.content).toContain(
+        'For Staff or Principal roles, use the cross-team evidence in profile',
+      );
+      expect(messages[0]?.content).toContain(
+        'lead with engineering tools adopted by multiple teams, then the two-team architecture example',
+      );
+      expect(messages[0]?.content).toContain('at most 90 words');
+      expect(messages[0]?.content).toContain('Distinguish adoption from workshop attendance');
+      expect(messages[0]?.content).toContain('adopted by six engineers in two teams');
+      expect(messages[0]?.content).toContain('multiple teams adopted');
+      expect(messages[0]?.content).toContain('workshop for 45 engineers');
+      expect(messages[0]?.content).toContain('automated Kubernetes deployments');
+      expect(messages[0]?.content).toContain('Cluster ownership is undocumented');
+      expect(messages[0]?.content).toContain(url);
+      return Promise.resolve({ response: { answer, sourceIds: ['profile'] } });
+    });
+
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: 'Should we hire him for a staff role?' })),
+      reserve: vi.fn().mockResolvedValue(0),
+      runModel,
+    });
+
+    expect(response.status).toBe(200);
+    expect(runModel).toHaveBeenCalledOnce();
+    expect(await response.json()).toEqual({
+      status: 'answered',
+      answer,
+      citations: [{ title: 'Max Kazemi · Professional profile', url }],
+    });
+  });
+
   it('returns a useful set of public links for a general request without using quota', async () => {
     const reserve = vi.fn();
     const runModel = vi.fn();
@@ -121,8 +160,13 @@ describe('Ask about Max endpoint', () => {
     expect(runModel).not.toHaveBeenCalled();
   });
 
-  it('uses verified recent sources for a link follow-up', async () => {
-    const url = 'https://github.com/SMAKSS/convert-numbers';
+  it.each([
+    { title: 'Convert Numbers · GitHub', url: 'https://github.com/SMAKSS/convert-numbers' },
+    {
+      title: 'Max Kazemi · Professional profile',
+      url: 'https://smakss.com/professional-profile.json',
+    },
+  ])('uses the verified recent source $title for a link follow-up', async ({ title, url }) => {
     const reserve = vi.fn();
     const response = await handleAskMaxRequest({
       request: question(
@@ -137,8 +181,8 @@ describe('Ask about Max endpoint', () => {
 
     expect(await response.json()).toEqual({
       status: 'answered',
-      answer: 'Here are the links.\n\n• [Convert Numbers · GitHub](' + url + ')',
-      citations: [{ title: 'Convert Numbers · GitHub', url }],
+      answer: 'Here are the links.\n\n• [' + title + '](' + url + ')',
+      citations: [{ title, url }],
     });
     expect(reserve).not.toHaveBeenCalled();
   });
