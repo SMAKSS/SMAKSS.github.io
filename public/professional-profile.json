@@ -69,12 +69,12 @@
     {
       "@type": "CreativeWork",
       "name": "End-to-end support portal migration",
-      "description": "Owned a fintech support portal migration from discovery to rollout. Worked with support teams to clarify requirements, prototyped workflows, built new services and migrated existing capabilities for staff and partners within one month."
+      "description": "Owned a fintech support portal migration from discovery to rollout in one month. Used AI to map the legacy codebase, worked with the head of support to turn loose requirements into testable workflows, and coordinated with operations and engineering. Built new services and prototyped uncertain requirements. Migrated existing features and delivered the requested additions for internal support and partner teams. Compliance case resolution went from up to a day and 15–20 queries to under 10 minutes with a single query. Support ticket resolution went from 30 to 12 minutes. The portal enabled onboarding 15 additional partners."
     },
     {
       "@type": "CreativeWork",
       "name": "Go backend delivery for a mobile release",
-      "description": "Took on backend changes to a remote configuration service when a mobile release was blocked. Learned Go in the first week and shipped the changes in the second, unblocking the release."
+      "description": "Owned the frontend of an internal remote configuration service and took on its Go backend when missing features blocked the mobile team’s release. Mapped the service with the architect, learned enough Go in a week, and submitted more than 16 pull requests over four days, requesting incremental reviews. Shipped the backend changes in the second week and unblocked the mobile release. Leadership recognised the contribution at a team meeting."
     },
     {
       "@type": "CreativeWork",
@@ -99,12 +99,17 @@
     {
       "@type": "CreativeWork",
       "name": "Cross-theme Shopify discount SDK",
-      "description": "Designed and shipped a discount-display SDK that shared logic across Shopify storefront themes and admin previews. Built adapters for Shopify Liquid, APIs and local admin state, and used Web Components and Shadow DOM to isolate the display from theme styling."
+      "description": "Owned a discount-display SDK compatible with roughly 350 Shopify themes and more than 1,500 variations. Moved the UI to Web Components with Shadow DOM after theme styling interfered with the first implementation. Compiled the SDK outside the theme extensions and designed a shared core with adapters for Shopify Liquid, APIs and local admin state. Used input validation, defaults and configurable selectors with store-specific overrides. Storefronts and admin previews shared the same widget logic. After launch, discount-display support tickets fell by 60%, and the SDK’s reported impact on merchant web vitals improved from a 20% degradation to 1%."
     },
     {
       "@type": "CreativeWork",
       "name": "Cross-team frontend architecture and leadership",
       "description": "Led a 12-person cross-functional team and onboarded and mentored two engineers. Introduced shared component and state patterns that six engineers across two teams adopted. Helped the teams adopt those patterns through design discussions, documentation, code reviews and migration guidance."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Delivery turnaround for a Shopify SaaS team",
+      "description": "Led a six-person team through a delivery turnaround after two missed quarters. Brought engineers into design reviews earlier, staggered frontend and backend handoffs, introduced cross-training and used asynchronous retrospectives to improve estimates and identify blockers. Had individual conversations about how to track work and contributed code where it helped delivery. The team met 85% of deadlines after two months and 93% after two and a half months. Customer churn fell from 25% to 8%, and revenue grew roughly 15% month over month in the two months following the changes."
     },
     {
       "@type": "CreativeWork",
@@ -124,7 +129,7 @@
     {
       "@type": "CreativeWork",
       "name": "AI-assisted engineering and quality",
-      "description": "Built internal agents for documentation updates, static checks and end-to-end testing. Multiple teams adopted the workflows. Established peer review, testing and CI checks for AI-generated code on his team. Led a separate AI-assisted engineering workshop for 45 engineers."
+      "description": "Created project-specific AI instructions and a shared repository for reusable skills, hooks and agents that teams could adapt to their projects. Built tooling for documentation upkeep, catch-up summaries, Jira ticket creation, static checks and end-to-end testing. Forty-five engineers across the company used the tooling, and other engineers contributed to the shared repository. Established peer review, testing and CI checks for AI-generated code on his team. Led a separate hands-on AI workshop for 45 engineers and was asked to lead the company-wide AI adoption effort."
     },
     {
       "@type": "CreativeWork",
