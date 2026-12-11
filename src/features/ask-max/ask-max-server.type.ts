@@ -28,3 +28,22 @@ export type AskMaxLinkRequestType = {
   language: 'en' | 'fa';
   previousSources: unknown;
 };
+
+/**
+ * A public item that can be included as evidence and returned as a citation.
+ */
+export type AskMaxSourceType = {
+  id: string;
+  title: string;
+  url: string;
+  summary: string;
+  collection?: 'npm' | 'hackernoon' | 'hashnode';
+};
+
+/**
+ * A question and site language used to assemble the bounded model context.
+ */
+export type AskMaxContextInputType = {
+  question: string;
+  language: 'English' | 'Persian';
+};

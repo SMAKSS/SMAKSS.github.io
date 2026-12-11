@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { AskMaxModelInputType } from './ask-max-server.type';
 import { ASK_MAX_QUESTION_LIMIT } from './ask-max.constants';
 import { handleAskMaxRequest } from './ask-max.server';
+import type { AskMaxResultType } from './ask-max.type';
 
 const ENDPOINT = 'https://smakss.com/api/ask-max';
 const question = (body: string) =>
@@ -58,10 +59,10 @@ describe('Ask about Max endpoint', () => {
       'I’d shortlist Max for a role that owns products end to end. He cut fintech partner onboarding from about eight weeks to two. Ask him what he changed first and how he measured the improvement.';
     const runModel = vi.fn((_model: string, input: AskMaxModelInputType) => {
       const [instructions, visitor] = input.messages;
-      expect(instructions?.content).toContain('give a shortlist view');
-      expect(instructions?.content).toContain('one question about a cited result');
+      expect(instructions?.content).toContain('For hiring, state fit');
+      expect(instructions?.content).toContain('suggest one interview question');
       expect(instructions?.content).toContain(
-        'For specific roles, lead with relevant evidence and name gaps and closest experience',
+        'For specific roles, lead with relevant work and flag required evidence gaps',
       );
       expect(visitor).toEqual({
         role: 'user',
@@ -93,8 +94,17 @@ describe('Ask about Max endpoint', () => {
   });
 
   it('keeps a maximum-length multibyte question within the prompt budget', async () => {
-    const input = '界'.repeat(ASK_MAX_QUESTION_LIMIT);
-    const runModel = vi.fn().mockResolvedValue({ response: { answer: null, sourceIds: [] } });
+    const topic = 'random-array-element ';
+    const input = topic + '界'.repeat(ASK_MAX_QUESTION_LIMIT - topic.length);
+    const runModel = vi.fn((_model: string, { messages }: AskMaxModelInputType) => {
+      expect(
+        Buffer.byteLength(messages.map(({ content }) => content).join('')),
+      ).toBeLessThanOrEqual(4_500);
+      expect(messages[0]?.content).toContain(
+        'https://www.npmjs.com/package/@smakss/random-array-element',
+      );
+      return Promise.resolve({ response: { answer: null, sourceIds: [] } });
+    });
     const response = await handleAskMaxRequest({
       request: question(JSON.stringify({ question: input, language: 'fa' })),
       reserve: vi.fn().mockResolvedValue(0),
@@ -105,21 +115,88 @@ describe('Ask about Max endpoint', () => {
     expect(runModel).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['What npm packages has Max published?', 7, 'www.npmjs.com/package/@smakss/'],
+    ['List all HackerNoon stories', 7, 'hackernoon.com/'],
+    ['What articles has Max written on Hashnode?', 5, 'smakss.hashnode.dev/'],
+    ['Show me all of Max’s articles', 12, ''],
+    ['فهرست مقاله‌های Hashnode', 5, 'smakss.hashnode.dev/'],
+  ])('lists the full catalog for %s without using inference', async (input, count, domain) => {
+    const reserve = vi.fn();
+    const runModel = vi.fn();
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: input })),
+      reserve,
+      runModel,
+    });
+
+    expect(response.status).toBe(200);
+    const result = (await response.json()) as AskMaxResultType;
+    expect(result.status).toBe('answered');
+    if (result.status === 'answered') {
+      expect(result.citations).toHaveLength(count);
+      expect(new Set(result.citations.map(({ url }) => url)).size).toBe(count);
+      for (const { url } of result.citations) {
+        expect(url).toContain(`https://${domain}`);
+        expect(result.answer).toContain(`](${url})`);
+      }
+    }
+    expect(reserve).not.toHaveBeenCalled();
+    expect(runModel).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['What is his LinkedIn profile?', 'linkedin-profile', 'https://www.linkedin.com/in/smakss/'],
+    [
+      'Where are his Stack Overflow answers?',
+      'stackoverflow-answers',
+      'https://stackoverflow.com/users/11908502/smakss?tab=answers',
+    ],
+    [
+      'What did Max write about Shopify pricing?',
+      'shopify-pricing-article',
+      'https://hackernoon.com/navigating-the-complexities-of-pricing-strategy-in-a-shopify-tech-startup',
+    ],
+    [
+      'Does Max have a Hashnode post on practical one-on-one meetings?',
+      'one-on-ones-article',
+      'https://smakss.hashnode.dev/practical-tips-for-effective-one-on-one-meetings',
+    ],
+  ])('includes the evidence and accepts its citation for %s', async (input, id, url) => {
+    const runModel = vi.fn((_model: string, { messages }: AskMaxModelInputType) => {
+      expect(messages[0]?.content).toContain(url);
+      return Promise.resolve({
+        response: { answer: 'Here is the relevant source.', sourceIds: [id] },
+      });
+    });
+    const response = await handleAskMaxRequest({
+      request: question(JSON.stringify({ question: input })),
+      reserve: vi.fn().mockResolvedValue(0),
+      runModel,
+    });
+
+    expect(runModel).toHaveBeenCalledOnce();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      status: 'answered',
+      citations: [{ url }],
+    });
+  });
+
   it('pairs engineering enablement with the two-team architecture example for general Staff questions', async () => {
     const url = 'https://smakss.com/professional-profile.json';
     const answer =
       'Multiple teams adopted Max’s engineering tools for docs, static checks and end-to-end tests. Six engineers across two teams also adopted the shared frontend patterns he introduced.';
     const runModel = vi.fn((_model: string, { messages }: AskMaxModelInputType) => {
       expect(messages[0]?.content).toContain(
-        'For Staff or Principal roles, use the cross-team evidence in profile',
-      );
-      expect(messages[0]?.content).toContain(
-        'lead with engineering tools adopted by multiple teams, then the two-team architecture example',
+        'For general Staff or Principal fit, lead with AI tooling adoption, then the two-team architecture example',
       );
       expect(messages[0]?.content).toContain('at most 90 words');
-      expect(messages[0]?.content).toContain('Distinguish adoption from workshop attendance');
+      expect(messages[0]?.content).toContain('For a named project, use only its outcomes');
+      expect(messages[0]?.content).toContain('Enabled 15 more partners.\nOther fintech work:');
+      expect(messages[0]?.content).toContain('Distinguish tool adoption from workshop attendance');
       expect(messages[0]?.content).toContain('adopted by six engineers in two teams');
-      expect(messages[0]?.content).toContain('multiple teams adopted');
+      expect(messages[0]?.content).toContain('used by 45 engineers across the company');
       expect(messages[0]?.content).toContain('workshop for 45 engineers');
       expect(messages[0]?.content).toContain('automated Kubernetes deployments');
       expect(messages[0]?.content).toContain('Cluster ownership is undocumented');
