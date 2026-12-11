@@ -31,9 +31,7 @@ export const getAskMaxLinkReply = ({
 
   const copy = language === 'fa' ? fa.askMax : en.askMax;
   const previous: unknown[] = followUp && Array.isArray(previousSources) ? previousSources : [];
-  const recent = ASK_MAX_SOURCES.filter(
-    ({ id, url }) => id !== 'profile' && previous.includes(url),
-  );
+  const recent = ASK_MAX_SOURCES.filter(({ url }) => previous.includes(url));
   const citations =
     recent.length > 0
       ? recent

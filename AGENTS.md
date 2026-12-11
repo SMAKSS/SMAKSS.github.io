@@ -55,6 +55,7 @@ Keep companion files beside the code they support. Update the relevant types, co
 
 ## Documentation Rules
 
+- Keep the About page’s story flow intact. Put detailed career examples in `public/professional-profile.json` and Ask about Max’s curated sources.
 - Add concise JSDoc for exported functions in `*.utils.ts`, `*.service.ts`, `*.hook.ts`, and component helpers.
 - Add concise JSDoc for exported constants in `*.constants.ts` (what they represent and where they are used).
 - Keep JSDoc practical and short; focus on intent, inputs, and return behavior.

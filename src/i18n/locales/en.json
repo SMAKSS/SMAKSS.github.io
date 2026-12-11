@@ -384,8 +384,7 @@
       "I transitioned into building interfaces — not just because they were visible, but because they revealed a different set of challenges. Interactions behave differently across devices. Clients have different constraints. Performance budgets shift depending on context. The same system feels entirely different depending on how it is presented.",
       "The visible layer exposed complexity the backend never showed directly.",
       "That shift expanded how I think about software.",
-      "It was not just about making things work — it was about how they behave in the hands of real users.",
-      "I work primarily in JavaScript and TypeScript, and I’ve used Go, Python, Rust and SQL in product work. I get up to speed quickly in unfamiliar stacks. When a mobile release was blocked, I learned enough Go in a week to take on the backend changes and shipped them the following week."
+      "It was not just about making things work — it was about how they behave in the hands of real users."
     ],
     "sections": [
       {
@@ -411,9 +410,6 @@
         "title": "Building Real Products Changes You",
         "paragraphs": [
           "Alongside platform work, I co-founded and scaled Shopify applications used by thousands of merchants.",
-          "I spoke with Shopify merchants about how they used volume discounts and bundle builders. Some requests called for a setting tailored to one store. Others became features the wider merchant base could use, including changes to how volume discounts appeared in the storefront.",
-          "On a fintech support portal, I worked directly with support teams to clarify requirements, prototyped the workflows, built new backend services and migrated the portal for internal staff and partners within a month.",
-          "For fintech partner onboarding, I built a Node.js and TypeScript layer that let each partner use the workflows they needed. Onboarding went from roughly eight weeks to two.",
           "Shipping a product forces clarity.",
           "Performance affects revenue.",
           "Edge cases affect trust.",
@@ -436,7 +432,6 @@
         "paragraphs": [
           "At scale, a product’s interface, services and infrastructure have to work together.",
           "I design frontend architectures that scale across teams.",
-          "Six engineers across two teams adopted shared component and state patterns I introduced. I helped them make the change through design discussions, documentation, code reviews and migration guidance.",
           "I shape integration layers that reduce friction for partners.",
           "I build abstractions that improve developer velocity.",
           "Frontend, at scale, stops being cosmetic.",

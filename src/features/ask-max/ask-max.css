@@ -202,6 +202,25 @@ html:has(.ask-max-surface:modal) {
   color: var(--muted-foreground);
 }
 
+.ask-max-answer-link {
+  --ask-max-link: #2458a6;
+  --ask-max-link-hover: #193f79;
+  color: var(--ask-max-link);
+  text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
+  text-decoration-thickness: 0.08em;
+}
+
+:root[data-theme='dark'] .ask-max-answer-link {
+  --ask-max-link: #9bbdff;
+  --ask-max-link-hover: #c3d8ff;
+}
+
+.ask-max-answer-link:is(:hover, :focus-visible) {
+  color: var(--ask-max-link-hover);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.12em;
+}
+
 .ask-max-details {
   border-block-start: 1px solid var(--card-border);
 }

@@ -19,7 +19,16 @@ export const AskMaxAnswer = ({ answer, citations }: AskMaxAnswerType): ReactNode
 
     content.push(
       answer.slice(cursor, start),
-      <Text as="a" decoration="underline" href={url} key={start} underlineOffset>
+      <Text
+        as="a"
+        className="ask-max-answer-link"
+        decoration="underline"
+        externalLink
+        href={url}
+        key={start}
+        rel="noopener noreferrer"
+        underlineOffset
+      >
         <bdi>{label ?? title}</bdi>
       </Text>,
     );
